@@ -1,0 +1,96 @@
+# RVBL-2 (RV32BL2) - Processador RISC-V 32-bit Multi-Ciclo
+
+Repositório do processador **RVBL-2 (RV32BL2)** desenvolvido para a **Fase 2 da ChampionCHIP eXperience**.
+
+---
+
+## 👥 Identificação da Equipe
+
+- **Nome da Equipe:** 1155_do_Ceará
+- **Integrantes:**
+  - Francisco de Assis Barroso Sousa Filho
+  - Davyd Pinheiro
+
+---
+
+## 🎯 Visão Geral do Projeto
+
+O **RVBL-2** é um microcontrolador com núcleo RISC-V de 32 bits projetado para a tecnologia **SkyWater Sky130 (130 nm)**. O processador adota uma arquitetura **multi-ciclo** dividida em 5 estágios principais:
+
+1. **FETCH:** Busca da instrução na memória de instruções (IMEM) para o Registrador de Instrução (IR).
+2. **DECODE:** Decodificação de opcode/campos, leitura síncrona/assíncrona do banco de registradores e geração de imediatos.
+3. **EXECUTE:** Operações na ALU, multiplicador (Zmmul), cálculo de CRC (Xicrc) ou cálculo de endereço efetivo.
+4. **MEMORY:** Acesso à memória de dados (DMEM) com controle de byte enable para operações de Load/Store.
+5. **WRITEBACK:** Atualização do registrador de destino no Banco de Registradores e incremento do Program Counter (PC).
+
+A arquitetura multi-ciclo foi selecionada por otimizar a área de silício e simplificar a máquina de estados (FSM) de controle, mantendo um caminho crítico equilibrado para a tecnologia Sky130.
+
+---
+
+## 📋 Cobertura da ISA (47 Instruções)
+
+O processador implementa um total de **47 instruções**, cobrindo o conjunto base RV32I e extensões requeridas pelo edital:
+
+| Categoria | Instruções | Qtd |
+|---|---|:---:|
+| **Arithmetic & Logic (Register)** | `ADD`, `SUB`, `SLL`, `SLT`, `SLTU`, `XOR`, `SRL`, `SRA`, `OR`, `AND` | 10 |
+| **Arithmetic & Logic (Immediate)** | `ADDI`, `SLTI`, `SLTIU`, `XORI`, `ORI`, `ANDI`, `SLLI`, `SRLI`, `SRAI` | 9 |
+| **Load** | `LB`, `LH`, `LW`, `LBU`, `LHU` | 5 |
+| **Store** | `SB`, `SH`, `SW` | 3 |
+| **Branch** | `BEQ`, `BNE`, `BLT`, `BGE`, `BLTU`, `BGEU` | 6 |
+| **Jump** | `JAL`, `JALR` | 2 |
+| **Upper Immediate** | `LUI`, `AUIPC` | 2 |
+| **Sistema & Sincronização** | `ECALL`, `EBREAK`, `FENCE` | 3 |
+| **Multiplication (Zmmul)** | `MUL`, `MULH`, `MULHSU`, `MULHU` | 4 |
+| **CRC (Xicrc)** | `CRCB`, `CRCH`, `CRCW` | 3 |
+| **Total** | | **47** |
+
+---
+
+## 🛠️ Ambiente de Desenvolvimento e Ferramentas
+
+O desenvolvimento do RVBL-2 segue uma divisão clara entre a plataforma em nuvem oficial e o ambiente local:
+
+### 1. Plataforma ChipInventor (Nuvem / Web)
+Toda a suíte de EDA e backend é executada diretamente na plataforma **ChipInventor**:
+- **Design & Esquemáticos:** Criação e interconexão de blocos/módulos do processador.
+- **RTL & Simulação:** Edição do código Verilog e execução dos testbenches com visualização de ondas (waveforms).
+- **Implementação Física (OpenLane):** Síntese lógica (Yosys), Floorplan, Placement, Síntese de Árvore de Clock (CTS), Roteamento e STA.
+- **Verificação Física & Tapeout:** DRC, LVS e geração dos artefatos finais de submissão (GDSII e Netlist Gate-Level).
+
+### 2. Ambiente Local (Workstation)
+No ambiente local, são utilizadas exclusivamente:
+- **Git:** Controle de versão e sincronização do repositório do projeto.
+- **Toolchain RISC-V (`riscv32-unknown-elf-gcc`):** Compilação, montagem e geração de binários/hexadecimais dos firmwares de teste em Assembly e C para validação do núcleo.
+
+---
+
+## 📁 Estrutura do Repositório
+
+```text
+RV32BL2/
+├── docs/                   # Documentação do projeto e planejamento da Fase 2
+│   └── fase2.md            # Plano detalhado e especificações da Fase 2
+├── rtl/                    # Código-fonte Verilog dos módulos de hardware
+│   ├── alu32.v             # Unidade Lógica e Aritmética
+│   ├── branch_comparator.v # Comparador de desvios condicionais
+│   ├── control_unit.v      # Unidade de Controle (FSM 5 estágios)
+│   ├── immediate_gen.v     # Gerador de imediatos (I, S, B, U, J)
+│   └── register_file.v     # Banco de 32 registradores
+├── tb/                     # Testbenches Verilog para validação individual e integrada
+│   ├── tb_alu32.v
+│   ├── tb_branch_comparator.v
+│   ├── tb_control_unit.v
+│   ├── tb_immediate_gen.v
+│   └── tb_register_file.v
+├── firmware/               # Firmwares de teste em Assembly/C (quando aplicável)
+├── .gitignore              # Regras de exclusão do Git
+└── README.md               # Este arquivo
+```
+
+---
+
+## 📖 Documentação Adicional
+
+Para detalhes completos sobre o cronograma, arquitetura do datapath, FSM de controle, especificações das extensões Zmmul e Xicrc, consulte:
+- [docs/fase2.md](docs/fase2.md)

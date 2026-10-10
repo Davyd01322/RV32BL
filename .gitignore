@@ -1,0 +1,25 @@
+# Compilação e Firmwares
+*.o
+*.elf
+*.bin
+*.hex
+*.a
+*.out
+
+# Simulação e Waveforms
+*.vcd
+*.vvp
+*.vpd
+*.fsdb
+sim.vvp
+
+# Logs e Relatórios temporários
+*.log
+
+# Editores e SO
+.DS_Store
+*~
+*.swp
+*.swo
+.vscode/
+.idea/

@@ -22,7 +22,7 @@ module control_unit (
     output reg         alu_src_a,    // 0: rs1, 1: PC
     output reg  [1:0]  alu_src_b,    // 0: rs2, 1: Imediato, 2: Constante 4
     output reg  [3:0]  alu_op,       // Tabela 9 do Block Guide
-    output reg  [1:0]  wb_sel,       // 0: ALUOut, 1: MemData, 2: PC+4, 3: Imediato
+  	output reg [2:0]   wb_sel,       // 0: ALU, 1: Mem(LSU), 2: PC+4, 3: Zmmul, 4: Xicrc
     output wire [2:0]  state_o       // Estado exposto diretamente via wire
 );
 
@@ -253,11 +253,15 @@ module control_unit (
                 pc_src = 1'b0; // PC + 4
 
                 if (opcode == OPC_LOAD)
-                    wb_sel = 2'd1; // Dado lido da memória
+                    wb_sel = 3'd1; // Dado vindo da LSU (Memória)
                 else if (opcode == OPC_JAL || opcode == OPC_JALR)
-                    wb_sel = 2'd2; // PC + 4 (link)
+                    wb_sel = 3'd2; // Salva PC + 4 no registrador rd
+                else if (opcode == OPC_R_TYPE && funct7 == 7'b0000001)
+                    wb_sel = 3'd3; // Resultado do Multiplicador (Zmmul)
+                else if (opcode == OPC_R_TYPE && funct7 == 7'b1000000)
+                    wb_sel = 3'd4; // Resultado do CRC-16 (Xicrc)
                 else
-                    wb_sel = 2'd0; // Resultado da ULA
+                    wb_sel = 3'd0; // Resultado padrão da ULA
             end
         endcase
     end

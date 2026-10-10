@@ -18,7 +18,7 @@ module testbench();
     wire alu_src_a;
     wire [1:0] alu_src_b;
     wire [3:0] alu_op;
-    wire [1:0] wb_sel;
+    wire [2:0] wb_sel;
     wire [2:0] state_o;
 
     integer errors = 0;
@@ -92,7 +92,7 @@ module testbench();
         input       exp_alu_a,
         input [1:0] exp_alu_b,
         input [3:0] exp_alu_op,
-        input [1:0] exp_wb_sel,
+        input [2:0] exp_wb_sel,
         input [8*50-1:0] test_name
     );
         begin

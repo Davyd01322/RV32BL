@@ -74,8 +74,14 @@ RV32BL2/
 ├── rtl/                    # Código-fonte Verilog dos módulos de hardware
 │   ├── alu32.v             # Unidade Lógica e Aritmética
 │   ├── branch_comparator.v # Comparador de desvios condicionais
-│   ├── control_unit.v      # Unidade de Controle (FSM 5 estágios)
+│   ├── control_unit.v      # Unidade de Controle (FSM 5 estágios com Zmmul/Xicrc)
+│   ├── crc_xicrc.v         # Unidade CRC-16 Customizada Xicrc (Stub Fase 3)
+│   ├── data_memory.v       # Memória de Dados - SRAM (Stub Fase 4)
 │   ├── immediate_gen.v     # Gerador de imediatos (I, S, B, U, J)
+│   ├── instruction_memory.v# Memória de Instruções - ROM (Stub Fase 4)
+│   ├── load_store_unit.v   # Load/Store Unit - LSU (Stub Fase 4)
+│   ├── memory_decoder.v    # Decodificador de Endereços MMIO (Stub Fase 4)
+│   ├── multiplier_zmmul.v  # Multiplicador Zmmul 64-bit (Stub Fase 3)
 │   └── register_file.v     # Banco de 32 registradores
 ├── tb/                     # Testbenches Verilog para validação individual e integrada
 │   ├── tb_alu32.v

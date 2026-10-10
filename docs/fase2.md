@@ -238,7 +238,7 @@ Conforme os critérios do **Guia de Submissão da Fase 2 da ChampionCHIP**, o n�
   - `mem_read` e `mem_write`: controle do barramento de dados no estágio MEMORY.
   - `alu_src_a` (0: `rs1`, 1: `PC`) e `alu_src_b[1:0]` (0: `rs2`, 1: imediato, 2: constante 4).
   - `alu_op[3:0]`: seletor de operação da ULA conforme tabela de operações da competição.
-  - `wb_sel[1:0]`: multiplexador de writeback (0: `ALUOut`, 1: `MemData`, 2: `PC+4`, 3: imediato).
+  - `wb_sel[2:0]`: multiplexador de writeback (0: `ALUOut`, 1: `MemData` da LSU, 2: `PC+4`, 3: `Zmmul`, 4: `Xicrc`).
 
 ---
 

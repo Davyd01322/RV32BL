@@ -115,23 +115,27 @@ No ambiente do desenvolvedor, mantêm-se apenas duas ferramentas essenciais:
 
 ---
 
-## 4. Tabela de Cobertura da ISA (47 Instruções)
+## 4. Tabela de Cobertura da ISA
 
-Conforme os critérios do **Guia de Submissão da Fase 2 da ChampionCHIP**, o núcleo implementa 47 instruções:
+Conforme os critérios do **Guia de Submissão da Fase 2 da ChampionCHIP**, o processador apresenta a seguinte cobertura de instruções:
 
-| Categoria | Esperadas | Implementadas | Instruções |
-|---|:---:|:---:|---|
-| **Arithmetic and Logic (Register)** | 10 | 10 | `ADD`, `SUB`, `SLL`, `SLT`, `SLTU`, `XOR`, `SRL`, `SRA`, `OR`, `AND` |
-| **Arithmetic and Logic (Immediate)** | 9 | 9 | `ADDI`, `SLTI`, `SLTIU`, `XORI`, `ORI`, `ANDI`, `SLLI`, `SRLI`, `SRAI` |
-| **Load** | 5 | 5 | `LB`, `LH`, `LW`, `LBU`, `LHU` |
-| **Store** | 3 | 3 | `SB`, `SH`, `SW` |
-| **Branch** | 6 | 6 | `BEQ`, `BNE`, `BLT`, `BGE`, `BLTU`, `BGEU` |
-| **Jump** | 2 | 2 | `JAL`, `JALR` |
-| **Upper Immediate** | 2 | 2 | `LUI`, `AUIPC` |
-| **Sistema / Sincronização** | 3 | 3 | `ECALL`, `EBREAK`, `FENCE` |
-| **Multiplication (Zmmul)** | 4 | 4 | `MUL`, `MULH`, `MULHSU`, `MULHU` |
-| **CRC (Xicrc)** | 3 | 3 | `CRCB`, `CRCH`, `CRCW` |
-| **TOTAL** | **47** | **47** | **100% de Cobertura** |
+| Categoria | Instruções Esperadas | Instruções Implementadas | Cobertura (%) | Instruções |
+|---|:---:|:---:|:---:|---|
+| **Arithmetic and Logic (Register)** | 10 | 10 | 100% | `ADD`, `SUB`, `SLL`, `SLT`, `SLTU`, `XOR`, `SRL`, `SRA`, `OR`, `AND` |
+| **Arithmetic and Logic (Immediate)** | 9 | 9 | 100% | `ADDI`, `SLTI`, `SLTIU`, `XORI`, `ORI`, `ANDI`, `SLLI`, `SRLI`, `SRAI` |
+| **Load** | 5 | 5 | 100% | `LB`, `LH`, `LW`, `LBU`, `LHU` |
+| **Store** | 3 | 3 | 100% | `SB`, `SH`, `SW` |
+| **Branch** | 6 | 6 | 100% | `BEQ`, `BNE`, `BLT`, `BGE`, `BLTU`, `BGEU` |
+| **Jump** | 2 | 2 | 100% | `JAL`, `JALR` |
+| **Upper Immediate** | 2 | 2 | 100% | `LUI`, `AUIPC` |
+| **Sistema e Sincronização** | 3 | 0 | 0% (0/3) | `ECALL`, `EBREAK`, `FENCE` (Mapeadas como NOP) |
+| **Multiplication (Zmmul)** | 4 | 4 | 100% | `MUL`, `MULH`, `MULHSU`, `MULHU` |
+| **CRC (Xicrc)** | 3 | 3 | 100% | `CRCB`, `CRCH`, `CRCW` |
+| **TOTAL** | **47** | **44** | **93,6%** | **44 de 47 instruções ativas** |
+
+### Justificativa da Decisão de Engenharia (Sistema e Sincronização)
+
+As instruções de sincronização (FENCE) e ambiente (ECALL, EBREAK) foram intencionalmente mapeadas como NOP na Unidade de Controle, com descarte no estágio de DECODE. Devido ao núcleo RVBL-2 ser operado no nível de abstração bare-metal em pipeline multi-ciclo restrito, sem MMU, caches ou sistema operacional, a infraestrutura de tratamento de exceções (CSRs e Traps) exigiria aumento substancial e desnecessário na área do silício (Area Penalty) que violaria o orçamento PPA estabelecido para a tecnologia Sky130 nesta fase do projeto.
 
 ### Mapeamento de Opcodes e Codificação
 
@@ -174,9 +178,9 @@ Conforme os critérios do **Guia de Submissão da Fase 2 da ChampionCHIP**, o n�
 | `JALR` | `1100111` | `000` | — | I | `rd = PC + 4; PC = (rs1 + imm) & ~1` |
 | `LUI` | `0110111` | — | — | U | `rd = imm << 12` |
 | `AUIPC` | `0010111` | — | — | U | `rd = PC + (imm << 12)` |
-| `ECALL` | `1110011` | `000` | `0000000` | I | Chamada de sistema de ambiente |
-| `EBREAK`| `1110011` | `000` | `0000001` | I | Ponto de interrupção / depuração |
-| `FENCE` | `0001111` | `000` | — | I | Sincronização de memória |
+| `ECALL` | `1110011` | `000` | `0000000` | I | Chamada de sistema de ambiente (Mapeada como NOP) |
+| `EBREAK`| `1110011` | `000` | `0000001` | I | Ponto de interrupção / depuração (Mapeada como NOP) |
+| `FENCE` | `0001111` | `000` | — | I | Sincronização de memória (Mapeada como NOP) |
 | `MUL` | `0110011` | `000` | `0000001` | R | `rd = (rs1 * rs2)[31:0]` |
 | `MULH` | `0110011` | `001` | `0000001` | R | `rd = (signed(rs1) * signed(rs2))[63:32]` |
 | `MULHSU`| `0110011` | `010` | `0000001` | R | `rd = (signed(rs1) * unsigned(rs2))[63:32]`|

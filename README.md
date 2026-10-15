@@ -27,23 +27,26 @@ A arquitetura multi-ciclo foi selecionada por otimizar a área de silício e sim
 
 ---
 
-## 📋 Cobertura da ISA (47 Instruções)
+## 📋 Cobertura da ISA
 
-O processador implementa um total de **47 instruções**, cobrindo o conjunto base RV32I e extensões requeridas pelo edital:
+O processador implementa um total de **44 instruções ativas** de 47 previstas pelo edital (**93,6% de cobertura**), tratando instruções de sistema como NOP:
 
-| Categoria | Instruções | Qtd |
-|---|---|:---:|
-| **Arithmetic & Logic (Register)** | `ADD`, `SUB`, `SLL`, `SLT`, `SLTU`, `XOR`, `SRL`, `SRA`, `OR`, `AND` | 10 |
-| **Arithmetic & Logic (Immediate)** | `ADDI`, `SLTI`, `SLTIU`, `XORI`, `ORI`, `ANDI`, `SLLI`, `SRLI`, `SRAI` | 9 |
-| **Load** | `LB`, `LH`, `LW`, `LBU`, `LHU` | 5 |
-| **Store** | `SB`, `SH`, `SW` | 3 |
-| **Branch** | `BEQ`, `BNE`, `BLT`, `BGE`, `BLTU`, `BGEU` | 6 |
-| **Jump** | `JAL`, `JALR` | 2 |
-| **Upper Immediate** | `LUI`, `AUIPC` | 2 |
-| **Sistema & Sincronização** | `ECALL`, `EBREAK`, `FENCE` | 3 |
-| **Multiplication (Zmmul)** | `MUL`, `MULH`, `MULHSU`, `MULHU` | 4 |
-| **CRC (Xicrc)** | `CRCB`, `CRCH`, `CRCW` | 3 |
-| **Total** | | **47** |
+| Categoria | Instruções | Qtd | Cobertura |
+|---|---|:---:|:---:|
+| **Arithmetic & Logic (Register)** | `ADD`, `SUB`, `SLL`, `SLT`, `SLTU`, `XOR`, `SRL`, `SRA`, `OR`, `AND` | 10/10 | 100% |
+| **Arithmetic & Logic (Immediate)** | `ADDI`, `SLTI`, `SLTIU`, `XORI`, `ORI`, `ANDI`, `SLLI`, `SRLI`, `SRAI` | 9/9 | 100% |
+| **Load** | `LB`, `LH`, `LW`, `LBU`, `LHU` | 5/5 | 100% |
+| **Store** | `SB`, `SH`, `SW` | 3/3 | 100% |
+| **Branch** | `BEQ`, `BNE`, `BLT`, `BGE`, `BLTU`, `BGEU` | 6/6 | 100% |
+| **Jump** | `JAL`, `JALR` | 2/2 | 100% |
+| **Upper Immediate** | `LUI`, `AUIPC` | 2/2 | 100% |
+| **Sistema & Sincronização** | `ECALL`, `EBREAK`, `FENCE` (Mapeadas como NOP) | 0/3 | 0% (0/3) |
+| **Multiplication (Zmmul)** | `MUL`, `MULH`, `MULHSU`, `MULHU` | 4/4 | 100% |
+| **CRC (Xicrc)** | `CRCB`, `CRCH`, `CRCW` | 3/3 | 100% |
+| **Total** | | **44/47** | **93,6%** |
+
+> **Decisão de Engenharia (Sistema & Sincronização):**  
+> As instruções de sincronização (FENCE) e ambiente (ECALL, EBREAK) foram intencionalmente mapeadas como NOP na Unidade de Controle, com descarte no estágio de DECODE. Devido ao núcleo RVBL-2 ser operado no nível de abstração bare-metal em pipeline multi-ciclo restrito, sem MMU, caches ou sistema operacional, a infraestrutura de tratamento de exceções (CSRs e Traps) exigiria aumento substancial e desnecessário na área do silício (Area Penalty) que violaria o orçamento PPA estabelecido para a tecnologia Sky130 nesta fase do projeto.
 
 ---
 

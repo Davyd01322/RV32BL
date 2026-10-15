@@ -85,13 +85,15 @@ RV32BL2/
 │   ├── load_store_unit.v   # Load/Store Unit - LSU (Stub Fase 4)
 │   ├── memory_decoder.v    # Decodificador de Endereços MMIO (Stub Fase 4)
 │   ├── multiplier_zmmul.v  # Multiplicador Zmmul 64-bit (Stub Fase 3)
-│   └── register_file.v     # Banco de 32 registradores
+│   ├── register_file.v     # Banco de 32 registradores
+│   └── top.v               # Top-Level integrado gerado no ChipInventor
 ├── tb/                     # Testbenches Verilog para validação individual e integrada
 │   ├── tb_alu32.v
 │   ├── tb_branch_comparator.v
 │   ├── tb_control_unit.v
 │   ├── tb_immediate_gen.v
-│   └── tb_register_file.v
+│   ├── tb_register_file.v
+│   └── tb_rvbl2_stub_test1.v# Testbench de integração para visualização de waveforms
 ├── firmware/               # Firmwares de teste em Assembly/C (quando aplicável)
 ├── .gitignore              # Regras de exclusão do Git
 └── README.md               # Este arquivo

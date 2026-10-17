@@ -109,7 +109,8 @@ RV32BL2/
 │   ├── tb_immediate_gen.v
 │   ├── tb_multiplier_zmmul.v# Testbench unitário com verificação do multiplicador 64-bit
 │   ├── tb_register_file.v
-│   └── tb_rvbl2_stub_test1.v# Testbench de integração para visualização de waveforms
+│   ├── tb_rvbl2_stub_test1.v# Testbench de integração para visualização de waveforms
+│   └── tb_test_basic.v     # Testbench oficial completo de validação do firmware test_basic.s
 ├── sim/                    # Diretório local para geração e inspeção de waveforms (.vcd)
 ├── firmware/               # Firmwares de teste em Assembly e scripts de compilação
 │   ├── build.sh            # Script shell auxiliar de montagem e conversão

@@ -36,6 +36,15 @@ module testbench();
 
         // 3. Deixa simular por 10000 ns para executar todo o programa de teste da ROM (54 instruções)
         #10000;
+        $display("\n=======================================================");
+        $display("[FIM DA SIMULAÇÃO] PC = 0x%08h | Instrução = 0x%08h", ai45.blk4869_34.pc_o, ai45.blk4869_34.instr_o);
+        $display("  -> x30 (Contador de Erros): %0d (Esperado: 0)", ai45.blkProj15847_11.blk4841_35.regs[30]);
+        $display("  -> x31 (Assinatura Equipe): 0x%08h (Esperado: 0x00001155)", ai45.blkProj15847_11.blk4841_35.regs[31]);
+        if (ai45.blkProj15847_11.blk4841_35.regs[30] == 0 && ai45.blkProj15847_11.blk4841_35.regs[31] == 32'h00001155)
+            $display(">>> [PASS] FIRMWARE TEST_BASIC EXECUTADO COM SUCESSO! <<<");
+        else
+            $display(">>> [FAIL] FALHAS DETECTADAS NA EXECUÇÃO DO FIRMWARE! <<<");
+        $display("=======================================================\n");
         $finish;
     end
 

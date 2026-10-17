@@ -231,8 +231,8 @@ module control_unit (
                     end
 
                     OPC_JAL, OPC_JALR: begin
-                        pc_we  = 1'b1;
-                        pc_src = 1'b1;
+                        pc_we  = 1'b0;
+                        pc_src = 1'b0;
                     end
                 endcase
             end
@@ -250,7 +250,11 @@ module control_unit (
             S_WRITEBACK: begin
                 reg_we = 1'b1;
                 pc_we  = 1'b1;
-                pc_src = 1'b0; // PC + 4
+              
+              	if (opcode == OPC_JAL || opcode == OPC_JALR)
+                	pc_src = 1'b1;
+            	else
+                  	pc_src = 1'b0;
 
                 if (opcode == OPC_LOAD)
                     wb_sel = 3'd1; // Dado vindo da LSU (Memória)

@@ -82,10 +82,21 @@ RV32BL2/
 │   ├── data_memory.v       # Memória de Dados - SRAM (Stub Fase 4)
 │   ├── immediate_gen.v     # Gerador de imediatos (I, S, B, U, J)
 │   ├── instruction_memory.v# Memória de Instruções - ROM (Stub Fase 4)
+│   ├── internal_execution_mux.v # Mux de seleção da Unidade de Execução
 │   ├── load_store_unit.v   # Load/Store Unit - LSU (Stub Fase 4)
 │   ├── memory_decoder.v    # Decodificador de Endereços MMIO (Stub Fase 4)
 │   ├── multiplier_zmmul.v  # Multiplicador Zmmul 64-bit (Stub Fase 3)
+│   ├── MUX2_32.v           # Multiplexador 2:1 de 32 bits
+│   ├── MUX4_32.v           # Multiplexador 4:1 de 32 bits
 │   ├── register_file.v     # Banco de 32 registradores
+│   ├── rvbl2_datapath_registers.v # Registradores de Datapath (PC, IR, ALUOut)
+│   ├── rvbl2_memory_subsystem.v # Subsistema de Memória (ROM e RAM)
+│   ├── RVBL2_ALU.v         # Wrapper IP da ULA
+│   ├── RVBL2_BRANCH_COMPARATOR.v # Wrapper IP do Comparador de Branches
+│   ├── RVBL2_CONTROL_UNIT.v # Wrapper IP da Unidade de Controle
+│   ├── RVBL2_IMMEDIATE_GEN.v # Wrapper IP do Gerador de Imediatos
+│   ├── RVBL2_REGISTER_FILE.v # Wrapper IP do Banco de Registradores
+│   ├── RVLBL2_EXECUTION_UNIT.v # Wrapper IP da Unidade de Execução Integrada
 │   └── top.v               # Top-Level integrado gerado no ChipInventor
 ├── tb/                     # Testbenches Verilog para validação individual e integrada
 │   ├── tb_alu32.v

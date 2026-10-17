@@ -404,8 +404,8 @@ module control_unit (
                     end
 
                     OPC_JAL, OPC_JALR: begin
-                        pc_we  = 1'b1;
-                        pc_src = 1'b1;
+                        pc_we  = 1'b0;
+                        pc_src = 1'b0;
                     end
                 endcase
             end
@@ -423,7 +423,11 @@ module control_unit (
             S_WRITEBACK: begin
                 reg_we = 1'b1;
                 pc_we  = 1'b1;
-                pc_src = 1'b0; // PC + 4
+              
+              	if (opcode == OPC_JAL || opcode == OPC_JALR)
+                	pc_src = 1'b1;
+            	else
+                  	pc_src = 1'b0;
 
                 if (opcode == OPC_LOAD)
                     wb_sel = 3'd1; // Dado vindo da LSU (Memória)
@@ -694,24 +698,26 @@ endmodule
 
 
 //  ---------- INLCUDED BLOCK: internal_execution_mux  ---------- 
-module internal_execution_mux(
-  input wire alu_result[31:0],
-  input wire xicrc_result[31:0],
-  input wire zmmul_result[31:0],
-  input wire opcode[6:0],
-  input wire funct7[6:0],
-  output reg result[31:0]
+module internal_execution_mux (
+    input  wire [31:0] alu_result,
+    input  wire [31:0] xicrc_result,
+    input  wire [31:0] zmmul_result,
+    input  wire [6:0]  opcode,
+    input  wire [6:0]  funct7,
+    output reg  [31:0] result
 );
-	always @(*) begin
-        // Ambas extensões são do tipo R (opcode 7'b0110011) diferenciadas pelo funct7
+
+    always @(*) begin
+        // Extensões Zmmul e Xicrc (Tipo R: opcode 7'b0110011)
         if (opcode == 7'b0110011 && funct7 == 7'b0000001) begin
-            result = zmmul_result; // Seleciona Multiplicador
+            result = zmmul_result; // Multiplicador
         end else if (opcode == 7'b0110011 && funct7 == 7'b1000000) begin
-            result = xicrc_result; // Seleciona CRC
+            result = xicrc_result; // CRC-16
         end else begin
-            result = alu_result;   // Seleciona ALU Padrão
+            result = alu_result;   // ULA RV32I padrão
         end
     end
+
 endmodule
 
 
@@ -876,7 +882,7 @@ module RVBL2_CONTROL_UNIT (
 
 );
 //Instances of Modules
-control_unit blk4842_36 (
+control_unit blk4842_54 (
          .clk (clk),
          .rst (rst),
          .opcode (opcode[6:0]),
@@ -950,7 +956,7 @@ crc_xicrc blk4863_40 (
          .result (w_3)
      );
 
-internal_execution_mux blk4871_51 (
+internal_execution_mux blk4871_52 (
          .result (result[31:0]),
          .opcode (opcode[6:0]),
          .funct7 (funct7[6:0]),
@@ -1008,8 +1014,9 @@ module top (
  wire [31:0] w_32;
  wire [31:0] w_34;
  wire [31:0] w_35;
- wire [31:0] w_37;
- wire [31:0] w_41;
+ wire [31:0] w_36;
+ wire [31:0] w_38;
+ wire [31:0] w_42;
 
 //Interface Assigns
 	assign tx_o = rx_i;
@@ -1098,22 +1105,24 @@ rvbl2_datapath_registers blk4869_34 (
          .pc_o (w_31),
          .alu_out_o (w_32),
          .instr_i (w_34),
-         .pc_plus_4_o (w_37)
+         .alu_result_i (w_36),
+         .pc_plus_4_o (w_38)
      );
 
 RVLBL2_EXECUTION_UNIT blkProj15979_35 (
          .alu_op (w_27),
          .b (w_30),
+         .result (w_36),
          .opcode (w_17),
          .funct7 (w_19),
-         .a (w_41)
+         .a (w_42)
      );
 
 MUX2_32 blk1779_36 (
          .A (w_4),
          .S (w_25),
          .B (w_31),
-         .Z (w_41)
+         .Z (w_42)
      );
 
 MUX4_32 blk1778_39 (
@@ -1121,7 +1130,7 @@ MUX4_32 blk1778_39 (
          .Z (w_12),
          .S (w_28),
          .B (w_35),
-         .C (w_37),
+         .C (w_38),
          .A (w_32)
      );
 

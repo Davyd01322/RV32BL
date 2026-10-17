@@ -1,7 +1,10 @@
 `timescale 1ns/1ps
 
 module testbench(); 
-
+	// Para uma análise limpa, simples e sem excesso de linhas na tela, monitore estes 7 sinais nas waveforms:
+  	// top.clk_i, top.rst_i, blkProj15849_12.state_o, blk4869_34.pc_o
+  	// blk4869_34.instr_o, blkProj15847_11.wa, blkProj15847_11.wd
+  	// blkProj15847_11.we
     reg clk_i = 0;
     reg rst_i = 1;      // Inicia em RESET
     reg rx_i = 1;       // Nível de repouso da linha serial (UART idle = 1)

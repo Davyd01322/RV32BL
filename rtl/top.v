@@ -453,7 +453,15 @@ endmodule
 // =============================================================================
 // CONTRATO DE INTERFACE: Unidade CRC-16 Customizada Xicrc (Fase 3)
 // Natureza: Puramente Combinacional (sem clock, latência zero no EXECUTE)
+// Polinômio CRC-16-CCITT: 0x1021 (x^16 + x^12 + x^5 + 1)
+// Semente inicial: b[15:0] (vindo de rs2)
+// Dado de entrada: a[31:0] (vindo de rs1)
+// Operações (funct3[1:0]):
+//   2'b00 (CRCB) : Processa 1 byte  -> a[7:0]
+//   2'b01 (CRCH) : Processa 2 bytes -> a[7:0] seguido de a[15:8]
+//   2'b10 (CRCW) : Processa 4 bytes -> a[7:0], a[15:8], a[23:16], a[31:24]
 // =============================================================================
+
 module crc_xicrc (
     input  wire [31:0] a,       // Dado de entrada vindo de rs1 (Little-Endian)
     input  wire [31:0] b,       // Valor inicial/acumulado do CRC vindo de rs2 (b[15:0])
@@ -482,7 +490,8 @@ module crc_xicrc (
     reg [15:0] crc_byte0, crc_byte1, crc_byte2, crc_byte3;
 
     always @(*) begin
-        // Ordem Little-Endian: a[7:0] -> a[15:8] -> a[23:16] -> a[31:24]
+        // Ordem Little-Endian conforme especificação RISC-V:
+        // a[7:0] -> a[15:8] -> a[23:16] -> a[31:24]
         crc_byte0 = step_byte(b[15:0],   a[7:0]);
         crc_byte1 = step_byte(crc_byte0, a[15:8]);
         crc_byte2 = step_byte(crc_byte1, a[23:16]);
@@ -505,13 +514,19 @@ endmodule
 
 // =============================================================================
 // CONTRATO DE INTERFACE: Multiplicador Zmmul (Fase 3)
-// Natureza: Puramente Combinacional (executa em 1 ciclo no estágio EXECUTE)
+// Natureza: Puramente Combinacional (executa no estágio EXECUTE)
+// Operações (mul_op / funct3[1:0]):
+//   2'b00 (MUL)    : (signed(a)   * signed(b))[31:0]
+//   2'b01 (MULH)   : (signed(a)   * signed(b))[63:32]
+//   2'b10 (MULHSU) : (signed(a)   * unsigned(b))[63:32]
+//   2'b11 (MULHU)  : (unsigned(a) * unsigned(b))[63:32]
 // =============================================================================
+
 module multiplier_zmmul (
-    input  wire [31:0] a,       // Operando rs1 vindo do Register File (rd1)
-    input  wire [31:0] b,       // Operando rs2 vindo do Register File (rd2)
-    input  wire [2:0]  mul_op,  // Conectado a funct3[1:0] da instrução (IR[13:12])
-    output reg  [31:0] result   // Resultado de 32 bits para o MUX de Writeback
+    input  wire [31:0] a,
+    input  wire [31:0] b,
+    input  wire [2:0]  mul_op,
+    output reg  [31:0] result
 );
 
     reg [63:0] complete_mul;
@@ -995,7 +1010,8 @@ module RVLBL2_EXECUTION_UNIT (
   input wire [6:0] opcode,
   input wire [6:0] funct7,
   output wire zero,
-  output wire negative
+  output wire negative,
+  input wire [2:0] funct3
 
 );
 
@@ -1005,34 +1021,36 @@ module RVLBL2_EXECUTION_UNIT (
  wire [31:0] w_3;
 
 //Instances of Modules
-multiplier_zmmul blk4868_37 (
-         .a (a[31:0]),
-         .b (b[31:0]),
-         .result (w_1)
-     );
-
 RVBL2_ALU blkProj15522_39 (
          .a (a[31:0]),
          .b (b[31:0]),
          .opcode (alu_op[3:0]),
          .zero (zero),
          .negative (negative),
-         .result (w_2)
-     );
-
-crc_xicrc blk4863_40 (
-         .a (a[31:0]),
-         .b (b[31:0]),
-         .result (w_3)
+         .result (w_1)
      );
 
 internal_execution_mux blk4871_52 (
          .result (result[31:0]),
          .opcode (opcode[6:0]),
          .funct7 (funct7[6:0]),
-         .zmmul_result (w_1),
-         .alu_result (w_2),
-         .xicrc_result (w_3)
+         .alu_result (w_1),
+         .xicrc_result (w_2),
+         .zmmul_result (w_3)
+     );
+
+crc_xicrc blk4863_53 (
+         .a (a[31:0]),
+         .b (b[31:0]),
+         .crc_op (funct3[2:0]),
+         .result (w_2)
+     );
+
+multiplier_zmmul blk4868_54 (
+         .a (a[31:0]),
+         .b (b[31:0]),
+         .mul_op (funct3[2:0]),
+         .result (w_3)
      );
 
 
@@ -1086,7 +1104,7 @@ module top (
  wire [31:0] w_35;
  wire [31:0] w_36;
  wire [31:0] w_38;
- wire [31:0] w_42;
+ wire [31:0] w_43;
 
 //Interface Assigns
 	assign tx_o = rx_i;
@@ -1179,20 +1197,11 @@ rvbl2_datapath_registers blk4869_34 (
          .pc_plus_4_o (w_38)
      );
 
-RVLBL2_EXECUTION_UNIT blkProj15979_35 (
-         .alu_op (w_27),
-         .b (w_30),
-         .result (w_36),
-         .opcode (w_17),
-         .funct7 (w_19),
-         .a (w_42)
-     );
-
 MUX2_32 blk1779_36 (
          .A (w_4),
          .S (w_25),
          .B (w_31),
-         .Z (w_42)
+         .Z (w_43)
      );
 
 MUX4_32 blk1778_39 (
@@ -1202,6 +1211,16 @@ MUX4_32 blk1778_39 (
          .B (w_35),
          .C (w_38),
          .A (w_32)
+     );
+
+RVLBL2_EXECUTION_UNIT blkProj15979_41 (
+         .alu_op (w_27),
+         .b (w_30),
+         .result (w_36),
+         .opcode (w_17),
+         .funct3 (w_6),
+         .funct7 (w_19),
+         .a (w_43)
      );
 
 

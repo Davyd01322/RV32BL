@@ -13,7 +13,8 @@ module RVLBL2_EXECUTION_UNIT (
   input wire [6:0] opcode,
   input wire [6:0] funct7,
   output wire zero,
-  output wire negative
+  output wire negative,
+  input wire [2:0] funct3
 
 );
 
@@ -23,34 +24,36 @@ module RVLBL2_EXECUTION_UNIT (
  wire [31:0] w_3;
 
 //Instances of Modules
-multiplier_zmmul blk4868_37 (
-         .a (a[31:0]),
-         .b (b[31:0]),
-         .result (w_1)
-     );
-
 RVBL2_ALU blkProj15522_39 (
          .a (a[31:0]),
          .b (b[31:0]),
          .opcode (alu_op[3:0]),
          .zero (zero),
          .negative (negative),
-         .result (w_2)
-     );
-
-crc_xicrc blk4863_40 (
-         .a (a[31:0]),
-         .b (b[31:0]),
-         .result (w_3)
+         .result (w_1)
      );
 
 internal_execution_mux blk4871_52 (
          .result (result[31:0]),
          .opcode (opcode[6:0]),
          .funct7 (funct7[6:0]),
-         .zmmul_result (w_1),
-         .alu_result (w_2),
-         .xicrc_result (w_3)
+         .alu_result (w_1),
+         .xicrc_result (w_2),
+         .zmmul_result (w_3)
+     );
+
+crc_xicrc blk4863_53 (
+         .a (a[31:0]),
+         .b (b[31:0]),
+         .crc_op (funct3[2:0]),
+         .result (w_2)
+     );
+
+multiplier_zmmul blk4868_54 (
+         .a (a[31:0]),
+         .b (b[31:0]),
+         .mul_op (funct3[2:0]),
+         .result (w_3)
      );
 
 

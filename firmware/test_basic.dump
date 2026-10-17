@@ -1,0 +1,61 @@
+
+/home/assis/Projetos/ChampionChip/RV32BL2/firmware/test_basic.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00400000 <_start>:
+  400000:	00000f13          	addi	x30,x0,0
+  400004:	00000f93          	addi	x31,x0,0
+  400008:	123450b7          	lui	x1,0x12345
+  40000c:	00000117          	auipc	x2,0x0
+  400010:	00a00193          	addi	x3,x0,10
+  400014:	ffb00213          	addi	x4,x0,-5
+  400018:	0141a293          	slti	x5,x3,20
+  40001c:	0051a313          	slti	x6,x3,5
+  400020:	0141b393          	sltiu	x7,x3,20
+  400024:	00a23413          	sltiu	x8,x4,10
+  400028:	00f1c493          	xori	x9,x3,15
+  40002c:	0051e513          	ori	x10,x3,5
+  400030:	00e1f593          	andi	x11,x3,14
+  400034:	00219613          	slli	x12,x3,0x2
+  400038:	00165693          	srli	x13,x12,0x1
+  40003c:	40125713          	srai	x14,x4,0x1
+  400040:	00d187b3          	add	x15,x3,x13
+  400044:	40368833          	sub	x16,x13,x3
+  400048:	005198b3          	sll	x17,x3,x5
+  40004c:	00322933          	slt	x18,x4,x3
+  400050:	0041b9b3          	sltu	x19,x3,x4
+  400054:	00d1ca33          	xor	x20,x3,x13
+  400058:	0056dab3          	srl	x21,x13,x5
+  40005c:	40525b33          	sra	x22,x4,x5
+  400060:	00d1ebb3          	or	x23,x3,x13
+  400064:	00d1fc33          	and	x24,x3,x13
+  400068:	01018463          	beq	x3,x16,400070 <_start+0x70>
+  40006c:	001f0f13          	addi	x30,x30,1
+  400070:	00d19463          	bne	x3,x13,400078 <_start+0x78>
+  400074:	002f0f13          	addi	x30,x30,2
+  400078:	00324463          	blt	x4,x3,400080 <_start+0x80>
+  40007c:	004f0f13          	addi	x30,x30,4
+  400080:	0041d463          	bge	x3,x4,400088 <_start+0x88>
+  400084:	008f0f13          	addi	x30,x30,8
+  400088:	0041e463          	bltu	x3,x4,400090 <_start+0x90>
+  40008c:	010f0f13          	addi	x30,x30,16
+  400090:	00327463          	bgeu	x4,x3,400098 <_start+0x98>
+  400094:	020f0f13          	addi	x30,x30,32
+  400098:	00800cef          	jal	x25,4000a0 <_start+0xa0>
+  40009c:	040f0f13          	addi	x30,x30,64
+  4000a0:	00000d17          	auipc	x26,0x0
+  4000a4:	010d0d13          	addi	x26,x26,16 # 4000b0 <_start+0xb0>
+  4000a8:	000d0de7          	jalr	x27,0(x26)
+  4000ac:	080f0f13          	addi	x30,x30,128
+  4000b0:	48300e13          	addi	x28,x0,1155
+  4000b4:	01c02023          	sw	x28,0(x0) # 0 <_start-0x400000>
+  4000b8:	00002e83          	lw	x29,0(x0) # 0 <_start-0x400000>
+  4000bc:	01de1463          	bne	x28,x29,4000c4 <_start+0xc4>
+  4000c0:	00000463          	beq	x0,x0,4000c8 <_start+0xc8>
+  4000c4:	100f0f13          	addi	x30,x30,256
+  4000c8:	000f1663          	bne	x30,x0,4000d4 <_start+0xd4>
+  4000cc:	00001fb7          	lui	x31,0x1
+  4000d0:	155f8f93          	addi	x31,x31,341 # 1155 <_start-0x3feeab>
+  4000d4:	0000006f          	jal	x0,4000d4 <_start+0xd4>

@@ -65,6 +65,7 @@ Toda a suíte de EDA e backend é executada diretamente na plataforma **ChipInve
 No ambiente local, são utilizadas exclusivamente:
 - **Git:** Controle de versão e sincronização do repositório do projeto.
 - **Toolchain RISC-V (`riscv32-unknown-elf-gcc`):** Compilação, montagem e geração de binários/hexadecimais dos firmwares de teste em Assembly e C para validação do núcleo.
+- **Pipeline de Firmware (`firmware/compile_firmware.py` / `build.sh`):** Compila e converte automaticamente programas assembly em binários brutos, disassembly (`.dump`), formato hexadecimal (`.hex`) e arrays Verilog (`.v`) para carga direta no subsistema de memória (`rvbl2_memory_subsystem.v`).
 
 ---
 
@@ -90,7 +91,7 @@ RV32BL2/
 │   ├── MUX4_32.v           # Multiplexador 4:1 de 32 bits
 │   ├── register_file.v     # Banco de 32 registradores
 │   ├── rvbl2_datapath_registers.v # Registradores de Datapath (PC, IR, ALUOut)
-│   ├── rvbl2_memory_subsystem.v # Subsistema de Memória (ROM e RAM)
+│   ├── rvbl2_memory_subsystem.v # Subsistema de Memória (ROM 512 words e RAM 64 words)
 │   ├── RVBL2_ALU.v         # Wrapper IP da ULA
 │   ├── RVBL2_BRANCH_COMPARATOR.v # Wrapper IP do Comparador de Branches
 │   ├── RVBL2_CONTROL_UNIT.v # Wrapper IP da Unidade de Controle
@@ -105,7 +106,13 @@ RV32BL2/
 │   ├── tb_immediate_gen.v
 │   ├── tb_register_file.v
 │   └── tb_rvbl2_stub_test1.v# Testbench de integração para visualização de waveforms
-├── firmware/               # Firmwares de teste em Assembly/C (quando aplicável)
+├── firmware/               # Firmwares de teste em Assembly e scripts de compilação
+│   ├── build.sh            # Script shell auxiliar de montagem e conversão
+│   ├── compile_firmware.py # Script de compilação RISC-V e geração de Verilog/Hex
+│   ├── linker.ld           # Linker script bare-metal (ROM @ 0x00400000, RAM @ 0x10010000)
+│   ├── test_basic.s        # Suíte de teste assembly (ALU, Branches, Jumps, Memória)
+│   ├── test_basic.dump     # Disassembly anotado do binário compilado
+│   └── test_basic_imem.v   # Bloco Verilog gerado para carregar o programa no ROM
 ├── .gitignore              # Regras de exclusão do Git
 └── README.md               # Este arquivo
 ```

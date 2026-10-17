@@ -34,8 +34,8 @@ module testbench();
         @(negedge clk_i);
         rst_i = 0;
 
-        // 3. Deixa simular por 2000 ns para executar todo o programa de teste da ROM
-        #2000;
+        // 3. Deixa simular por 10000 ns para executar todo o programa de teste da ROM (54 instruções)
+        #10000;
         $finish;
     end
 

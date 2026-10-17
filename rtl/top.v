@@ -452,35 +452,66 @@ endmodule
 
 // =============================================================================
 // CONTRATO DE INTERFACE: Unidade CRC-16 Customizada Xicrc (Fase 3)
-// Responsável: David
 // Natureza: Puramente Combinacional (sem clock, latência zero no EXECUTE)
 // =============================================================================
 module crc_xicrc (
-    input  wire [31:0] a,       // Dado de entrada vindo de rs1 (rd1)
-    input  wire [31:0] b,       // Valor inicial/acumulado do CRC vindo de rs2 (rd2[15:0])
-    input  wire [1:0]  crc_op,  // Conectado a funct3[1:0] da instrução (IR[13:12])
+    input  wire [31:0] a,       // Dado de entrada vindo de rs1 (Little-Endian)
+    input  wire [31:0] b,       // Valor inicial/acumulado do CRC vindo de rs2 (b[15:0])
+    input  wire [2:0]  crc_op,  // Conectado a funct3 da instrução
     output reg  [31:0] result   // Saída: {16'h0000, crc_calculado[15:0]}
 );
 
-    // -------------------------------------------------------------------------
-    // Especificação (Tabela 8 e Tabela 11 do Block Guide):
-    // Opcode = 7'b0110011 | funct7 = 7'b1000000
-    // Polinômio CRC-16-CCITT: 0x1021 (x^16 + x^12 + x^5 + 1)
-    // Semente inicial do cálculo: b[15:0] (vindo de rs2)
-    //
-    // crc_op (funct3[1:0]):
-    //   2'b00 (CRCB) : Processa 1 byte  -> a[7:0]
-    //   2'b01 (CRCH) : Processa 2 bytes -> a[7:0] seguido de a[15:8]
-    //   2'b10 (CRCW) : Processa 4 bytes -> a[7:0], a[15:8], a[23:16], a[31:24]
-    //   default      : result = 32'h0
-    //
-    // Os 16 bits superiores de 'result' devem ser sempre zero: {16'h0, crc16}.
-    // -------------------------------------------------------------------------
+    // Função combinacional para processar 1 byte com polinômio 0x1021 (CCITT)
+    function [15:0] step_byte;
+        input [15:0] crc_in;
+        input [7:0]  data_in;
+        reg   [15:0] c;
+        integer i;
+        begin
+            c = crc_in;
+            for (i = 7; i >= 0; i = i - 1) begin
+                if (c[15] ^ data_in[i])
+                    c = (c << 1) ^ 16'h1021;
+                else
+                    c = c << 1;
+            end
+            step_byte = c;
+        end
+    endfunction
+
+    reg [15:0] crc_byte0, crc_byte1, crc_byte2, crc_byte3;
 
     always @(*) begin
-        result = 32'h00000000; // STUB temporário: substituir pela lógica CRC-16
+        // Ordem Little-Endian: a[7:0] -> a[15:8] -> a[23:16] -> a[31:24]
+        crc_byte0 = step_byte(b[15:0],   a[7:0]);
+        crc_byte1 = step_byte(crc_byte0, a[15:8]);
+        crc_byte2 = step_byte(crc_byte1, a[23:16]);
+        crc_byte3 = step_byte(crc_byte2, a[31:24]);
+
+        case (crc_op[1:0])
+            2'b00:   result = {16'h0000, crc_byte0}; // CRCB (1 byte)
+            2'b01:   result = {16'h0000, crc_byte1}; // CRCH (2 bytes)
+            2'b10:   result = {16'h0000, crc_byte3}; // CRCW (4 bytes)
+            default: result = 32'h00000000;
+        endcase
     end
 
+endmodule
+
+module xicrc (
+    output wire [31:0] rd,
+    input  wire [6:0]  op,
+    input  wire [2:0]  funct3,
+    input  wire [6:0]  funct7,
+    input  wire [31:0] rs1,
+    input  wire [31:0] rs2
+);
+    crc_xicrc u_crc_xicrc (
+        .a(rs1),
+        .b(rs2),
+        .crc_op(funct3),
+        .result(rd)
+    );
 endmodule
 
 
@@ -495,30 +526,50 @@ endmodule
 module multiplier_zmmul (
     input  wire [31:0] a,       // Operando rs1 vindo do Register File (rd1)
     input  wire [31:0] b,       // Operando rs2 vindo do Register File (rd2)
-    input  wire [1:0]  mul_op,  // Conectado a funct3[1:0] da instrução (IR[13:12])
+    input  wire [2:0]  mul_op,  // Conectado a funct3[1:0] da instrução (IR[13:12])
     output reg  [31:0] result   // Resultado de 32 bits para o MUX de Writeback
 );
 
-    // -------------------------------------------------------------------------
-    // Especificação (Tabela 7 e Tabela 10 do Block Guide):
-    // Opcode = 7'b0110011 | funct7 = 7'b0000001
-    //
-    // mul_op (funct3[1:0]):
-    //   2'b00 (MUL)    : result = (signed(a)   * signed(b))[31:0]
-    //   2'b01 (MULH)   : result = (signed(a)   * signed(b))[63:32]
-    //   2'b10 (MULHSU) : result = (signed(a)   * unsigned(b))[63:32]
-    //   2'b11 (MULHU)  : result = (unsigned(a) * unsigned(b))[63:32]
-    //
-    // ATENÇÃO: Cuidado com o sinal em MULH e MULHSU! 
-    // Dica: Estender 'a' e 'b' para 64 bits (com ou sem sinal conforme mul_op)
-    // antes de multiplicar, para que o produto de 64 bits tenha o sinal correto
-    // nos bits [63:32].
-    // -------------------------------------------------------------------------
+    reg [63:0] complete_mul;
 
     always @(*) begin
-        result = 32'h00000000; // STUB temporário: substituir pela lógica Zmmul
+        case (mul_op[1:0])
+            2'b00: begin // MUL (signed * signed, lower 32)
+                complete_mul = $signed({{32{a[31]}}, a}) * $signed({{32{b[31]}}, b});
+                result = complete_mul[31:0];
+            end
+            2'b01: begin // MULH (signed * signed, upper 32)
+                complete_mul = $signed({{32{a[31]}}, a}) * $signed({{32{b[31]}}, b});
+                result = complete_mul[63:32];
+            end
+            2'b10: begin // MULHSU (signed * unsigned, upper 32)
+                complete_mul = $signed({{32{a[31]}}, a}) * $signed({32'b0, b});
+                result = complete_mul[63:32];
+            end
+            2'b11: begin // MULHU (unsigned * unsigned, upper 32)
+                complete_mul = $signed({32'b0, a}) * $signed({32'b0, b});
+                result = complete_mul[63:32];
+            end
+            default: begin
+                result = 32'b0;
+            end
+        endcase
     end
 
+endmodule
+
+module zmul (
+    output wire [31:0] rd,
+    input  wire [31:0] r1,
+    input  wire [31:0] r2,
+    input  wire [2:0]  op
+);
+    multiplier_zmmul u_zmmul (
+        .a(r1),
+        .b(r2),
+        .mul_op(op),
+        .result(rd)
+    );
 endmodule
 
 

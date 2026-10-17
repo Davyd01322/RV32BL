@@ -100,12 +100,17 @@ RV32BL2/
 │   ├── RVLBL2_EXECUTION_UNIT.v # Wrapper IP da Unidade de Execução Integrada
 │   └── top.v               # Top-Level integrado gerado no ChipInventor
 ├── tb/                     # Testbenches Verilog para validação individual e integrada
+│   ├── crc_xicrc_tb.v      # Testbench de estímulo Xicrc (compatível com Davyd)
+│   ├── multiplier_zmul_tb.v# Testbench de estímulo Zmul (compatível com Davyd)
 │   ├── tb_alu32.v
 │   ├── tb_branch_comparator.v
 │   ├── tb_control_unit.v
+│   ├── tb_crc_xicrc.v      # Testbench unitário com verificação e assertions do CRC-16
 │   ├── tb_immediate_gen.v
+│   ├── tb_multiplier_zmmul.v# Testbench unitário com verificação do multiplicador 64-bit
 │   ├── tb_register_file.v
 │   └── tb_rvbl2_stub_test1.v# Testbench de integração para visualização de waveforms
+├── sim/                    # Diretório local para geração e inspeção de waveforms (.vcd)
 ├── firmware/               # Firmwares de teste em Assembly e scripts de compilação
 │   ├── build.sh            # Script shell auxiliar de montagem e conversão
 │   ├── compile_firmware.py # Script de compilação RISC-V e geração de Verilog/Hex

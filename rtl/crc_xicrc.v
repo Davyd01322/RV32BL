@@ -56,20 +56,3 @@ module crc_xicrc (
     end
 
 endmodule
-
-// Wrapper de compatibilidade com a interface utilizada nos testes do Davyd
-module xicrc (
-    output wire [31:0] rd,
-    input  wire [6:0]  op,
-    input  wire [2:0]  funct3,
-    input  wire [6:0]  funct7,
-    input  wire [31:0] rs1,
-    input  wire [31:0] rs2
-);
-    crc_xicrc u_crc_xicrc (
-        .a(rs1),
-        .b(rs2),
-        .crc_op(funct3),
-        .result(rd)
-    );
-endmodule

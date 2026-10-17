@@ -44,18 +44,3 @@ module multiplier_zmmul (
     end
 
 endmodule
-
-// Wrapper de compatibilidade com a assinatura zmul
-module zmul (
-    output wire [31:0] rd,
-    input  wire [31:0] r1,
-    input  wire [31:0] r2,
-    input  wire [2:0]  op
-);
-    multiplier_zmmul u_zmmul (
-        .a(r1),
-        .b(r2),
-        .mul_op(op),
-        .result(rd)
-    );
-endmodule

@@ -498,22 +498,6 @@ module crc_xicrc (
 
 endmodule
 
-module xicrc (
-    output wire [31:0] rd,
-    input  wire [6:0]  op,
-    input  wire [2:0]  funct3,
-    input  wire [6:0]  funct7,
-    input  wire [31:0] rs1,
-    input  wire [31:0] rs2
-);
-    crc_xicrc u_crc_xicrc (
-        .a(rs1),
-        .b(rs2),
-        .crc_op(funct3),
-        .result(rd)
-    );
-endmodule
-
 
 
 //  ---------- INLCUDED BLOCK: multiplier_zmmul  ---------- 
@@ -556,20 +540,6 @@ module multiplier_zmmul (
         endcase
     end
 
-endmodule
-
-module zmul (
-    output wire [31:0] rd,
-    input  wire [31:0] r1,
-    input  wire [31:0] r2,
-    input  wire [2:0]  op
-);
-    multiplier_zmmul u_zmmul (
-        .a(r1),
-        .b(r2),
-        .mul_op(op),
-        .result(rd)
-    );
 endmodule
 
 

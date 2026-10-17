@@ -1,15 +1,19 @@
 `timescale 1ns/1ps
 
 // =============================================================================
-// Testbench Estímulo Zmul (Baseado no teste original do Davyd)
-// Corrigido para exibir resultados de cada operação no console
+// Testbench Estímulo Zmmul (Padronizado com multiplier_zmmul)
 // =============================================================================
 module stimulus;
 	wire [31:0] rd_tb;
 	reg  [31:0] r1_tb, r2_tb;
 	reg  [2:0]  op_tb;
 
-	zmul test_zmul(rd_tb, r1_tb, r2_tb, op_tb);
+	multiplier_zmmul uut (
+		.a(r1_tb),
+		.b(r2_tb),
+		.mul_op(op_tb),
+		.result(rd_tb)
+	);
 
 	initial
 	begin

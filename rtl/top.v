@@ -433,12 +433,8 @@ module control_unit (
                     wb_sel = 3'd1; // Dado vindo da LSU (Memória)
                 else if (opcode == OPC_JAL || opcode == OPC_JALR)
                     wb_sel = 3'd2; // Salva PC + 4 no registrador rd
-                else if (opcode == OPC_R_TYPE && funct7 == 7'b0000001)
-                    wb_sel = 3'd3; // Resultado do Multiplicador (Zmmul)
-                else if (opcode == OPC_R_TYPE && funct7 == 7'b1000000)
-                    wb_sel = 3'd4; // Resultado do CRC-16 (Xicrc)
                 else
-                    wb_sel = 3'd0; // Resultado padrão da ULA
+                    wb_sel = 3'd0; // Resultado da Execution Unit (ULA / Zmmul / Xicrc)
             end
         endcase
     end
@@ -487,20 +483,29 @@ module crc_xicrc (
         end
     endfunction
 
-    reg [15:0] crc_byte0, crc_byte1, crc_byte2, crc_byte3;
+    reg [15:0] crc_b;
+    reg [15:0] crc_h1, crc_h0;
+    reg [15:0] crc_w3, crc_w2, crc_w1, crc_w0;
 
     always @(*) begin
-        // Ordem Little-Endian conforme especificação RISC-V:
-        // a[7:0] -> a[15:8] -> a[23:16] -> a[31:24]
-        crc_byte0 = step_byte(b[15:0],   a[7:0]);
-        crc_byte1 = step_byte(crc_byte0, a[15:8]);
-        crc_byte2 = step_byte(crc_byte1, a[23:16]);
-        crc_byte3 = step_byte(crc_byte2, a[31:24]);
+        // Ordem de fluxo de bytes do firmware oficial da competição (CPA Wernher von Braun):
+        // CRCB: 1 byte a[7:0]
+        crc_b  = step_byte(b[15:0], a[7:0]);
+
+        // CRCH: a[15:8] depois a[7:0]
+        crc_h1 = step_byte(b[15:0], a[15:8]);
+        crc_h0 = step_byte(crc_h1,  a[7:0]);
+
+        // CRCW: a[31:24] -> a[23:16] -> a[15:8] -> a[7:0]
+        crc_w3 = step_byte(b[15:0], a[31:24]);
+        crc_w2 = step_byte(crc_w3,  a[23:16]);
+        crc_w1 = step_byte(crc_w2,  a[15:8]);
+        crc_w0 = step_byte(crc_w1,  a[7:0]);
 
         case (crc_op[1:0])
-            2'b00:   result = {16'h0000, crc_byte0}; // CRCB (1 byte)
-            2'b01:   result = {16'h0000, crc_byte1}; // CRCH (2 bytes)
-            2'b10:   result = {16'h0000, crc_byte3}; // CRCW (4 bytes)
+            2'b00:   result = {16'h0000, crc_b};  // CRCB
+            2'b01:   result = {16'h0000, crc_h0}; // CRCH
+            2'b10:   result = {16'h0000, crc_w0}; // CRCW
             default: result = 32'h00000000;
         endcase
     end
@@ -646,12 +651,236 @@ endmodule
 
 
 
+//  ---------- INLCUDED BLOCK: load_store_unit  ---------- 
+`timescale 1ns/1ps
+
+module load_store_unit (
+    input  wire [31:0] addr,
+    input  wire [31:0] store_data,
+    input  wire [2:0]  funct3,
+    output reg  [31:0] load_result,
+
+    input  wire [31:0] mem_rdata,
+    output reg  [3:0]  byte_enable,
+    output reg  [31:0] mem_wdata,
+    output wire [31:0] mem_addr
+);
+
+    assign mem_addr = {addr[31:2], 2'b00};
+    wire [1:0] byte_offset = addr[1:0];
+
+    wire [7:0]  read_byte_val = mem_rdata[(byte_offset * 8) +: 8];
+    wire [15:0] read_half_val = byte_offset[1] ? mem_rdata[31:16] : mem_rdata[15:0];
+
+    always @(*) begin
+        case (funct3)
+            3'b000, 3'b101: begin // SB
+                byte_enable = 4'b0001 << byte_offset;
+                mem_wdata   = {24'b0, store_data[7:0]} << (byte_offset * 8);
+            end
+            3'b001, 3'b110: begin // SH
+                byte_enable = byte_offset[1] ? 4'b1100 : 4'b0011;
+                mem_wdata   = byte_offset[1] ? {store_data[15:0], 16'b0} : {16'b0, store_data[15:0]};
+            end
+            3'b010, 3'b111: begin // SW
+                byte_enable = 4'b1111;
+                mem_wdata   = store_data;
+            end
+            default: begin
+                byte_enable = 4'b0000;
+                mem_wdata   = 32'h00000000;
+            end
+        endcase
+    end
+
+    always @(*) begin
+        case (funct3)
+            3'b000: begin // LB
+                load_result = {{24{read_byte_val[7]}}, read_byte_val};
+            end
+            3'b001: begin // LH
+                load_result = {{16{read_half_val[15]}}, read_half_val};
+            end
+            3'b010: begin // LW
+                load_result = mem_rdata;
+            end
+            3'b100, 3'b011: begin // LBU
+                load_result = {24'b0, read_byte_val};
+            end
+            3'b101: begin // LHU
+                load_result = {16'b0, read_half_val};
+            end
+            default: begin
+                load_result = mem_rdata;
+            end
+        endcase
+    end
+
+endmodule
+
+
+
+//  ---------- INLCUDED BLOCK: memory_decoder  ---------- 
+`timescale 1ns/1ps
+
+module memory_decoder (
+    input  wire [31:0] address_i,
+    input  wire [31:0] data_i,
+    input  wire        we_i,
+    input  wire        oe_i,
+    input  wire [3:0]  bw_i,
+    output reg  [31:0] data_o,
+
+    input  wire [31:0] imem_data_i,
+    output wire [31:0] imem_address_o,
+    output reg         imem_oe_o,
+
+    input  wire [31:0] dmem_data_i,
+    output wire [31:0] dmem_address_o,
+    output wire [31:0] dmem_data_o,
+    output reg         dmem_we_o,
+    output reg         dmem_oe_o,
+    output wire [3:0]  dmem_bw_o,
+
+    input  wire [31:0] gpio_data_i,
+    output reg         gpio_we_o,
+    output reg         gpio_oe_o
+);
+
+    assign imem_address_o = address_i;
+    assign dmem_address_o = address_i;
+    assign dmem_data_o    = data_i;
+    assign dmem_bw_o      = bw_i;
+
+    always @(*) begin
+        imem_oe_o = 1'b0;
+        dmem_we_o = 1'b0;
+        dmem_oe_o = 1'b0;
+        gpio_we_o = 1'b0;
+        gpio_oe_o = 1'b0;
+        data_o    = 32'h00000000;
+
+        if (address_i >= 32'h0040_0000 && address_i <= 32'h007F_FFFF) begin
+            imem_oe_o = oe_i;
+            data_o    = imem_data_i;
+        end else if ((address_i >= 32'h1001_2000 && address_i <= 32'h1001_2FFF) ||
+                     (address_i[31:16] == 16'h1002) || 
+                     (address_i[31:16] == 16'h2000)) begin
+            gpio_we_o = we_i;
+            gpio_oe_o = oe_i;
+            data_o    = gpio_data_i;
+        end else begin
+            dmem_we_o = we_i;
+            dmem_oe_o = oe_i;
+            data_o    = dmem_data_i;
+        end
+    end
+
+endmodule
+
+
+
+//  ---------- INLCUDED BLOCK: data_memory  ---------- 
+`timescale 1ns/1ps
+
+module data_memory #(
+    parameter WORDS = 512
+) (
+    input  wire        clk,
+    input  wire [31:0] address_i,
+    input  wire        we_i,
+    input  wire        oe_i,
+    input  wire [3:0]  bw_i,
+    input  wire [31:0] wdata_i,
+    output reg  [31:0] rdata_o
+);
+
+    reg [31:0] ram [0:WORDS-1];
+    integer i;
+
+    initial begin
+        for (i = 0; i < WORDS; i = i + 1) begin
+            ram[i] = 32'h00000000;
+        end
+    end
+
+    wire [8:0] word_addr = address_i[10:2];
+
+    always @(posedge clk) begin
+        if (we_i) begin
+            if (bw_i[0]) ram[word_addr][ 7: 0] <= wdata_i[ 7: 0];
+            if (bw_i[1]) ram[word_addr][15: 8] <= wdata_i[15: 8];
+            if (bw_i[2]) ram[word_addr][23:16] <= wdata_i[23:16];
+            if (bw_i[3]) ram[word_addr][31:24] <= wdata_i[31:24];
+        end
+    end
+
+    always @(*) begin
+        rdata_o = ram[word_addr];
+    end
+
+endmodule
+
+
+
+//  ---------- INLCUDED BLOCK: gpio_controller  ---------- 
+`timescale 1ns/1ps
+
+module gpio_controller (
+    input  wire        clk,
+    input  wire        rst,
+
+    input  wire        we_i,
+    input  wire        oe_i,
+    input  wire [3:0]  addr_i,
+    input  wire [31:0] wdata_i,
+    output reg  [31:0] rdata_o,
+
+    input  wire [7:0]  pins_i,
+    output wire [7:0]  pins_o,
+    output wire [7:0]  pins_oe
+);
+
+    reg [7:0] gpio_out_reg;
+    reg [7:0] gpio_oe_reg;
+
+    assign pins_o  = gpio_out_reg;
+    assign pins_oe = gpio_oe_reg;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            gpio_out_reg <= 8'h00;
+            gpio_oe_reg  <= 8'h00;
+        end else if (we_i) begin
+            case (addr_i)
+                4'h0: gpio_out_reg <= wdata_i[7:0];
+                4'h4: gpio_oe_reg  <= wdata_i[7:0];
+                4'hC: gpio_out_reg <= wdata_i[7:0];
+                default: ;
+            endcase
+        end
+    end
+
+    always @(*) begin
+        case (addr_i)
+            4'h0:    rdata_o = {24'h000000, pins_i};
+            4'h4:    rdata_o = {24'h000000, gpio_oe_reg};
+            4'h8:    rdata_o = {24'h000000, pins_i};
+            4'hC:    rdata_o = {24'h000000, gpio_out_reg};
+            default: rdata_o = 32'h00000000;
+        endcase
+    end
+
+endmodule
+
+
+
 //  ---------- INLCUDED BLOCK: rvbl2_memory_subsystem  ---------- 
 `timescale 1ns/1ps
 
 module rvbl2_memory_subsystem #(
     parameter ROM_WORDS = 512,          // Capacidade da ROM em palavras de 32 bits (2048 bytes)
-    parameter RAM_WORDS = 64            // Capacidade da RAM em palavras de 32 bits (256 bytes)
+    parameter RAM_WORDS = 512           // Capacidade da RAM em palavras de 32 bits (2048 bytes)
 ) (
     input  wire        clk,
     input  wire        rst,
@@ -666,13 +895,17 @@ module rvbl2_memory_subsystem #(
     input  wire [2:0]  state_i,         // Estado atual da FSM (state_o)
 
     // Saídas limpas para o Datapath
-    output reg  [31:0] instr_o,         // Instrução buscada para alimentar o registrador IR
-    output reg  [31:0] load_result_o    // Dado lido para o MUX de Writeback (rd)
+    output wire [31:0] instr_o,         // Instrução buscada para alimentar o registrador IR
+    output wire [31:0] load_result_o,   // Dado lido para o MUX de Writeback (rd)
+
+    // Interface com os Pinos de I/O Externos (MMIO GPIO)
+    input  wire [7:0]  pins_i,
+    output wire [7:0]  pins_o,
+    output wire [7:0]  pins_oe
 );
 
     // =========================================================================
     // 1. MEMÓRIA DE INSTRUÇÕES EMBUTIDA (ROM - Base: 0x00400000)
-    // Capacidade: 512 palavras de 32 bits (2048 bytes = 0x00400000 a 0x004007FC)
     // =========================================================================
     reg [31:0] imem_rom [0:ROM_WORDS-1];
     integer k;
@@ -742,41 +975,100 @@ module rvbl2_memory_subsystem #(
 
     // Endereçamento alinhado em palavras de 4 bytes a partir de 0x00400000
     wire [8:0] rom_addr = pc_i[10:2];
-
-    always @(*) begin
-        if (pc_i >= 32'h00400000 && pc_i <= 32'h004007FC)
-            instr_o = imem_rom[rom_addr];
-        else
-            instr_o = 32'h00000013; // Retorna NOP fora da faixa
-    end
+    assign instr_o = (pc_i >= 32'h00400000 && pc_i <= 32'h004007FC) ? imem_rom[rom_addr] : 32'h00000013;
 
     // =========================================================================
-    // 2. MEMÓRIA DE DADOS EMBUTIDA (SRAM - Base: 0x10010000 ou offset 0x0)
-    // Capacidade: 64 palavras de 32 bits (256 bytes)
+    // 2. Interconexão dos 4 Submódulos da Fase 4
     // =========================================================================
-    reg [31:0] dmem_ram [0:RAM_WORDS-1];
-    integer i;
+    wire [31:0] lsu_mem_wdata;
+    wire [3:0]  lsu_byte_enable;
+    wire [31:0] lsu_mem_addr;
 
-    // Endereçamento de palavras para a RAM
-    wire [5:0] ram_addr = alu_addr_i[7:2];
+    wire [31:0] dmem_rdata;
+    wire [31:0] dmem_addr;
+    wire [31:0] dmem_wdata;
+    wire        dmem_we;
+    wire        dmem_oe;
+    wire [3:0]  dmem_bw;
 
-    // Escrita Síncrona na subida do clock
+    wire [31:0] imem_addr;
+    wire        imem_oe;
+    wire [31:0] decoder_data_o;
+
+    wire        gpio_we;
+    wire        gpio_oe;
+    wire [31:0] gpio_rdata;
+
+    wire [31:0] imem_data_for_decoder = (lsu_mem_addr >= 32'h00400000 && lsu_mem_addr <= 32'h004007FC) ?
+                                        imem_rom[lsu_mem_addr[10:2]] : 32'h00000013;
+
+    // Trava o endereço durante S_MEMORY para sustentar a leitura estável durante S_WRITEBACK
+    reg [31:0] effective_addr_reg;
     always @(posedge clk or posedge rst) begin
-        if (rst) begin
-            for (i = 0; i < RAM_WORDS; i = i + 1)
-                dmem_ram[i] <= 32'h00000000;
-        end else if (mem_write_i) begin
-            dmem_ram[ram_addr] <= store_data_i;
-        end
+        if (rst)
+            effective_addr_reg <= 32'h0;
+        else if (mem_read_i || mem_write_i)
+            effective_addr_reg <= alu_addr_i;
     end
 
-    // Leitura Combinacional / Emulando LSU básica
-    always @(*) begin
-        if (mem_read_i)
-            load_result_o = dmem_ram[ram_addr];
-        else
-            load_result_o = 32'h00000000;
-    end
+    wire [31:0] effective_addr = (mem_read_i || mem_write_i) ? alu_addr_i : effective_addr_reg;
+
+    load_store_unit u_lsu (
+        .addr        (effective_addr),
+        .store_data  (store_data_i),
+        .funct3      (funct3_i),
+        .load_result (load_result_o),
+        .mem_rdata   (decoder_data_o),
+        .byte_enable (lsu_byte_enable),
+        .mem_wdata   (lsu_mem_wdata),
+        .mem_addr    (lsu_mem_addr)
+    );
+
+    memory_decoder u_decoder (
+        .address_i      (lsu_mem_addr),
+        .data_i         (lsu_mem_wdata),
+        .we_i           (mem_write_i),
+        .oe_i           (mem_read_i),
+        .bw_i           (lsu_byte_enable),
+        .data_o         (decoder_data_o),
+        .imem_data_i    (imem_data_for_decoder),
+        .imem_address_o (imem_addr),
+        .imem_oe_o      (imem_oe),
+        .dmem_data_i    (dmem_rdata),
+        .dmem_address_o (dmem_addr),
+        .dmem_data_o    (dmem_wdata),
+        .dmem_we_o      (dmem_we),
+        .dmem_oe_o      (dmem_oe),
+        .dmem_bw_o      (dmem_bw),
+        .gpio_data_i    (gpio_rdata),
+        .gpio_we_o      (gpio_we),
+        .gpio_oe_o      (gpio_oe)
+    );
+
+    data_memory #(
+        .WORDS(RAM_WORDS)
+    ) u_dmem (
+        .clk       (clk),
+        .address_i (dmem_addr),
+        .we_i      (dmem_we),
+        .oe_i      (dmem_oe),
+        .bw_i      (dmem_bw),
+        .wdata_i   (dmem_wdata),
+        .rdata_o   (dmem_rdata)
+    );
+
+    gpio_controller u_gpio (
+        .clk     (clk),
+        .rst     (rst),
+        .we_i    (gpio_we),
+        .oe_i    (gpio_oe),
+        .addr_i  (lsu_mem_addr[3:0]),
+        .wdata_i (store_data_i),
+        .rdata_o (gpio_rdata),
+        .pins_i  (pins_i),
+        .pins_o  (pins_o),
+        .pins_oe (pins_oe)
+    );
 
 endmodule
 
@@ -1109,6 +1401,18 @@ module top (
 //Interface Assigns
 	assign tx_o = rx_i;
 
+	wire [7:0] memsys_pins_i;
+	wire [7:0] memsys_pins_o;
+	wire [7:0] memsys_pins_oe;
+
+	genvar p;
+	generate
+		for (p = 0; p < 8; p = p + 1) begin : gen_gpio_pads
+			assign pins_io[p] = memsys_pins_oe[p] ? memsys_pins_o[p] : 1'bz;
+			assign memsys_pins_i[p] = (pins_io[p] === 1'bz) ? 1'b0 : pins_io[p];
+		end
+	endgenerate
+
 //Instances of Modules
 RVBL2_IMMEDIATE_GEN blkProj15523_9 (
          .i_instruction (w_1),
@@ -1172,7 +1476,10 @@ rvbl2_memory_subsystem blk4870_33 (
          .alu_addr_i (w_32),
          .funct3_i (w_6),
          .instr_o (w_34),
-         .load_result_o (w_35)
+         .load_result_o (w_35),
+         .pins_i (memsys_pins_i),
+         .pins_o (memsys_pins_o),
+         .pins_oe (memsys_pins_oe)
      );
 
 rvbl2_datapath_registers blk4869_34 (

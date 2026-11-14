@@ -1,8 +1,25 @@
 `timescale 1ns/1ps
 
+// =============================================================================
+// ChampionCHIP eXperience - Fase 4
+// Equipe: 1155_do_Ceará
+// Módulo: Subsistema Integrado de Memória e MMIO (rvbl2_memory_subsystem)
+// Arquivo: rtl/rvbl2_memory_subsystem.v
+//
+// Função:
+//   Top-level do subsistema de memória que integra os 5 blocos da Fase 4:
+//   1. load_store_unit u_lsu
+//   2. memory_decoder u_decoder
+//   3. instruction_memory u_imem
+//   4. data_memory u_dmem
+//   5. gpio_controller u_gpio (MMIO para os pinos de entrada e saída)
+//
+// Compatível com o esquemático do ChipInventor e fluxo OpenLane.
+// =============================================================================
+
 module rvbl2_memory_subsystem #(
     parameter ROM_WORDS = 512,          // Capacidade da ROM em palavras de 32 bits (2048 bytes)
-    parameter RAM_WORDS = 64            // Capacidade da RAM em palavras de 32 bits (256 bytes)
+    parameter RAM_WORDS = 256           // Capacidade da RAM em palavras de 32 bits (1024 bytes)
 ) (
     input  wire        clk,
     input  wire        rst,
@@ -17,116 +34,134 @@ module rvbl2_memory_subsystem #(
     input  wire [2:0]  state_i,         // Estado atual da FSM (state_o)
 
     // Saídas limpas para o Datapath
-    output reg  [31:0] instr_o,         // Instrução buscada para alimentar o registrador IR
-    output reg  [31:0] load_result_o    // Dado lido para o MUX de Writeback (rd)
+    output wire [31:0] instr_o,         // Instrução buscada para alimentar o registrador IR
+    output wire [31:0] load_result_o,   // Dado lido para o MUX de Writeback (rd)
+
+    // =========================================================================
+    // Interface dos Pinos Externos Mapeados em Memória (MMIO GPIO)
+    // Trinca limpa conectada ao bloco Inout Pin do ChipInventor no Datapath
+    // =========================================================================
+    input  wire [7:0]  pins_i,          // Pinos de entrada externa (recebe do Inout Pin)
+    output wire [7:0]  pins_o,          // Pinos de saída externa (conecta no D do Inout Pin)
+    output wire [7:0]  pins_oe          // Habilitação de saída (conecta no C do Inout Pin)
 );
 
     // =========================================================================
-    // 1. MEMÓRIA DE INSTRUÇÕES EMBUTIDA (ROM - Base: 0x00400000)
-    // Capacidade: 512 palavras de 32 bits (2048 bytes = 0x00400000 a 0x004007FC)
+    // Sinais Internos de Interconexão entre os 5 Blocos
     // =========================================================================
-    reg [31:0] imem_rom [0:ROM_WORDS-1];
-    integer k;
+    wire [31:0] lsu_mem_wdata;
+    wire [3:0]  lsu_byte_enable;
+    wire [31:0] lsu_mem_addr;
 
-    initial begin
-        // Inicializa toda a memória com NOPs (addi x0, x0, 0)
-        for (k = 0; k < ROM_WORDS; k = k + 1) begin
-            imem_rom[k] = 32'h00000013;
-        end
+    wire [31:0] dmem_rdata;
+    wire [31:0] dmem_addr;
+    wire [31:0] dmem_wdata;
+    wire        dmem_we;
+    wire        dmem_oe;
+    wire [3:0]  dmem_bw;
 
-        // Firmware de Teste: test_basic (54 instruções geradas a partir de 0x00400000)
-        imem_rom[  0] = 32'h00000F13; // [0x00400000] addi	x30,x0,0
-        imem_rom[  1] = 32'h00000F93; // [0x00400004] addi	x31,x0,0
-        imem_rom[  2] = 32'h123450B7; // [0x00400008] lui	x1,0x12345
-        imem_rom[  3] = 32'h00000117; // [0x0040000C] auipc	x2,0x0
-        imem_rom[  4] = 32'h00A00193; // [0x00400010] addi	x3,x0,10
-        imem_rom[  5] = 32'hFFB00213; // [0x00400014] addi	x4,x0,-5
-        imem_rom[  6] = 32'h0141A293; // [0x00400018] slti	x5,x3,20
-        imem_rom[  7] = 32'h0051A313; // [0x0040001C] slti	x6,x3,5
-        imem_rom[  8] = 32'h0141B393; // [0x00400020] sltiu	x7,x3,20
-        imem_rom[  9] = 32'h00A23413; // [0x00400024] sltiu	x8,x4,10
-        imem_rom[ 10] = 32'h00F1C493; // [0x00400028] xori	x9,x3,15
-        imem_rom[ 11] = 32'h0051E513; // [0x0040002C] ori	x10,x3,5
-        imem_rom[ 12] = 32'h00E1F593; // [0x00400030] andi	x11,x3,14
-        imem_rom[ 13] = 32'h00219613; // [0x00400034] slli	x12,x3,0x2
-        imem_rom[ 14] = 32'h00165693; // [0x00400038] srli	x13,x12,0x1
-        imem_rom[ 15] = 32'h40125713; // [0x0040003C] srai	x14,x4,0x1
-        imem_rom[ 16] = 32'h00D187B3; // [0x00400040] add	x15,x3,x13
-        imem_rom[ 17] = 32'h40368833; // [0x00400044] sub	x16,x13,x3
-        imem_rom[ 18] = 32'h005198B3; // [0x00400048] sll	x17,x3,x5
-        imem_rom[ 19] = 32'h00322933; // [0x0040004C] slt	x18,x4,x3
-        imem_rom[ 20] = 32'h0041B9B3; // [0x00400050] sltu	x19,x3,x4
-        imem_rom[ 21] = 32'h00D1CA33; // [0x00400054] xor	x20,x3,x13
-        imem_rom[ 22] = 32'h0056DAB3; // [0x00400058] srl	x21,x13,x5
-        imem_rom[ 23] = 32'h40525B33; // [0x0040005C] sra	x22,x4,x5
-        imem_rom[ 24] = 32'h00D1EBB3; // [0x00400060] or	x23,x3,x13
-        imem_rom[ 25] = 32'h00D1FC33; // [0x00400064] and	x24,x3,x13
-        imem_rom[ 26] = 32'h01018463; // [0x00400068] beq	x3,x16,400070 <_start+0x70>
-        imem_rom[ 27] = 32'h001F0F13; // [0x0040006C] addi	x30,x30,1
-        imem_rom[ 28] = 32'h00D19463; // [0x00400070] bne	x3,x13,400078 <_start+0x78>
-        imem_rom[ 29] = 32'h002F0F13; // [0x00400074] addi	x30,x30,2
-        imem_rom[ 30] = 32'h00324463; // [0x00400078] blt	x4,x3,400080 <_start+0x80>
-        imem_rom[ 31] = 32'h004F0F13; // [0x0040007C] addi	x30,x30,4
-        imem_rom[ 32] = 32'h0041D463; // [0x00400080] bge	x3,x4,400088 <_start+0x88>
-        imem_rom[ 33] = 32'h008F0F13; // [0x00400084] addi	x30,x30,8
-        imem_rom[ 34] = 32'h0041E463; // [0x00400088] bltu	x3,x4,400090 <_start+0x90>
-        imem_rom[ 35] = 32'h010F0F13; // [0x0040008C] addi	x30,x30,16
-        imem_rom[ 36] = 32'h00327463; // [0x00400090] bgeu	x4,x3,400098 <_start+0x98>
-        imem_rom[ 37] = 32'h020F0F13; // [0x00400094] addi	x30,x30,32
-        imem_rom[ 38] = 32'h00800CEF; // [0x00400098] jal	x25,4000a0 <_start+0xa0>
-        imem_rom[ 39] = 32'h040F0F13; // [0x0040009C] addi	x30,x30,64
-        imem_rom[ 40] = 32'h00000D17; // [0x004000A0] auipc	x26,0x0
-        imem_rom[ 41] = 32'h010D0D13; // [0x004000A4] addi	x26,x26,16 # 4000b0 <_start+0xb0>
-        imem_rom[ 42] = 32'h000D0DE7; // [0x004000A8] jalr	x27,0(x26)
-        imem_rom[ 43] = 32'h080F0F13; // [0x004000AC] addi	x30,x30,128
-        imem_rom[ 44] = 32'h48300E13; // [0x004000B0] addi	x28,x0,1155
-        imem_rom[ 45] = 32'h01C02023; // [0x004000B4] sw	x28,0(x0) # 0 <_start-0x400000>
-        imem_rom[ 46] = 32'h00002E83; // [0x004000B8] lw	x29,0(x0) # 0 <_start-0x400000>
-        imem_rom[ 47] = 32'h01DE1463; // [0x004000BC] bne	x28,x29,4000c4 <_start+0xc4>
-        imem_rom[ 48] = 32'h00000463; // [0x004000C0] beq	x0,x0,4000c8 <_start+0xc8>
-        imem_rom[ 49] = 32'h100F0F13; // [0x004000C4] addi	x30,x30,256
-        imem_rom[ 50] = 32'h000F1663; // [0x004000C8] bne	x30,x0,4000d4 <_start+0xd4>
-        imem_rom[ 51] = 32'h00001FB7; // [0x004000CC] lui	x31,0x1
-        imem_rom[ 52] = 32'h155F8F93; // [0x004000D0] addi	x31,x31,341 # 1155 <_start-0x3feeab>
-        imem_rom[ 53] = 32'h0000006F; // [0x004000D4] jal	x0,4000d4 <_start+0xd4>
-    end
+    wire [31:0] imem_addr;
+    wire        imem_oe;
+    wire [31:0] decoder_data_o;
 
-    // Endereçamento alinhado em palavras de 4 bytes a partir de 0x00400000
-    wire [8:0] rom_addr = pc_i[10:2];
+    wire        gpio_we;
+    wire        gpio_oe;
+    wire [31:0] gpio_rdata;
 
-    always @(*) begin
-        if (pc_i >= 32'h00400000 && pc_i <= 32'h004007FC)
-            instr_o = imem_rom[rom_addr];
-        else
-            instr_o = 32'h00000013; // Retorna NOP fora da faixa
-    end
-
-    // =========================================================================
-    // 2. MEMÓRIA DE DADOS EMBUTIDA (SRAM - Base: 0x10010000 ou offset 0x0)
-    // Capacidade: 64 palavras de 32 bits (256 bytes)
-    // =========================================================================
-    reg [31:0] dmem_ram [0:RAM_WORDS-1];
-    integer i;
-
-    // Endereçamento de palavras para a RAM
-    wire [5:0] ram_addr = alu_addr_i[7:2];
-
-    // Escrita Síncrona na subida do clock
+    // Trava o endereço durante S_MEMORY para sustentar a leitura estável durante S_WRITEBACK
+    reg [31:0] effective_addr_reg;
     always @(posedge clk or posedge rst) begin
-        if (rst) begin
-            for (i = 0; i < RAM_WORDS; i = i + 1)
-                dmem_ram[i] <= 32'h00000000;
-        end else if (mem_write_i) begin
-            dmem_ram[ram_addr] <= store_data_i;
-        end
+        if (rst)
+            effective_addr_reg <= 32'h0;
+        else if (mem_read_i || mem_write_i)
+            effective_addr_reg <= alu_addr_i;
     end
 
-    // Leitura Combinacional / Emulando LSU básica
-    always @(*) begin
-        if (mem_read_i)
-            load_result_o = dmem_ram[ram_addr];
-        else
-            load_result_o = 32'h00000000;
-    end
+    wire [31:0] effective_addr = (mem_read_i || mem_write_i) ? alu_addr_i : effective_addr_reg;
+
+    // =========================================================================
+    // 1. UNIDADE DE LOAD/STORE (LSU)
+    // =========================================================================
+    load_store_unit u_lsu (
+        .addr        (effective_addr),
+        .store_data  (store_data_i),
+        .funct3      (funct3_i),
+        .load_result (load_result_o),
+        .mem_rdata   (decoder_data_o),  // Recebe dado selecionado do decoder (RAM, ROM ou GPIO)
+        .byte_enable (lsu_byte_enable),
+        .mem_wdata   (lsu_mem_wdata),
+        .mem_addr    (lsu_mem_addr)
+    );
+
+    // =========================================================================
+    // 2. DECODIFICADOR DE ENDEREÇOS (MEMORY DECODER COM MMIO)
+    // =========================================================================
+    memory_decoder u_decoder (
+        .address_i      (lsu_mem_addr),
+        .data_i         (lsu_mem_wdata),
+        .we_i           (mem_write_i),
+        .oe_i           (mem_read_i),
+        .bw_i           (lsu_byte_enable),
+        .data_o         (decoder_data_o),
+        .imem_data_i    (instr_o),
+        .imem_address_o (imem_addr),
+        .imem_oe_o      (imem_oe),
+        .dmem_data_i    (dmem_rdata),
+        .dmem_address_o (dmem_addr),
+        .dmem_data_o    (dmem_wdata),
+        .dmem_we_o      (dmem_we),
+        .dmem_oe_o      (dmem_oe),
+        .dmem_bw_o      (dmem_bw),
+        .gpio_data_i    (gpio_rdata),
+        .gpio_we_o      (gpio_we),
+        .gpio_oe_o      (gpio_oe)
+    );
+
+    // =========================================================================
+    // 3. MEMÓRIA DE INSTRUÇÕES (IMEM / ROM)
+    // =========================================================================
+    // Multiplexador de endereço da ROM: permite tanto busca de instrução (Fetch)
+    // quanto leitura de constantes da ROM via LW/LH/LB (conforme Seção 4.2 do Block Guide)
+    wire [31:0] imem_fetch_or_const_addr = (mem_read_i && (lsu_mem_addr >= 32'h0040_0000 && lsu_mem_addr <= 32'h007F_FFFF)) ? lsu_mem_addr : pc_i;
+
+    instruction_memory #(
+        .WORDS(ROM_WORDS)
+    ) u_imem (
+        .clk_i     (clk),
+        .oe_i      (1'b1),
+        .address_i (imem_fetch_or_const_addr),
+        .data_o    (instr_o)
+    );
+
+    // =========================================================================
+    // 4. MEMÓRIA DE DADOS (DMEM / SRAM)
+    // =========================================================================
+    data_memory #(
+        .WORDS(RAM_WORDS)
+    ) u_dmem (
+        .clk       (clk),
+        .address_i (dmem_addr),
+        .we_i      (dmem_we),
+        .oe_i      (dmem_oe),
+        .bw_i      (dmem_bw),
+        .wdata_i   (dmem_wdata),
+        .rdata_o   (dmem_rdata)
+    );
+
+    // =========================================================================
+    // 5. CONTROLADOR MMIO DOS PINOS DE ENTRADA E SAÍDA (GPIO)
+    // =========================================================================
+    gpio_controller u_gpio (
+        .clk     (clk),
+        .rst     (rst),
+        .we_i    (gpio_we),
+        .oe_i    (gpio_oe),
+        .addr_i  (lsu_mem_addr[3:0]),
+        .wdata_i (store_data_i),
+        .rdata_o (gpio_rdata),
+        .pins_i  (pins_i),
+        .pins_o  (pins_o),
+        .pins_oe (pins_oe)
+    );
 
 endmodule

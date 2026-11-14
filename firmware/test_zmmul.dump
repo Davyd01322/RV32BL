@@ -1,0 +1,92 @@
+
+/home/assis/Projetos/ChampionChip/RV32BL2/firmware/test_zmmul.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00400000 <_start>:
+  400000:	00000f13          	addi	x30,x0,0
+  400004:	00000f93          	addi	x31,x0,0
+  400008:	00a00093          	addi	x1,x0,10
+  40000c:	01400113          	addi	x2,x0,20
+  400010:	022081b3          	mul	x3,x1,x2
+  400014:	0c800213          	addi	x4,x0,200
+  400018:	00418463          	beq	x3,x4,400020 <_start+0x20>
+  40001c:	001f0f13          	addi	x30,x30,1
+  400020:	48300093          	addi	x1,x0,1155
+  400024:	3e800113          	addi	x2,x0,1000
+  400028:	022081b3          	mul	x3,x1,x2
+  40002c:	0011a237          	lui	x4,0x11a
+  400030:	fb820213          	addi	x4,x4,-72 # 119fb8 <_start-0x2e6048>
+  400034:	00418463          	beq	x3,x4,40003c <_start+0x3c>
+  400038:	002f0f13          	addi	x30,x30,2
+  40003c:	fff00093          	addi	x1,x0,-1
+  400040:	00500113          	addi	x2,x0,5
+  400044:	022081b3          	mul	x3,x1,x2
+  400048:	ffb00213          	addi	x4,x0,-5
+  40004c:	00418463          	beq	x3,x4,400054 <_start+0x54>
+  400050:	003f0f13          	addi	x30,x30,3
+  400054:	fff00093          	addi	x1,x0,-1
+  400058:	fff00113          	addi	x2,x0,-1
+  40005c:	022081b3          	mul	x3,x1,x2
+  400060:	00100213          	addi	x4,x0,1
+  400064:	00418463          	beq	x3,x4,40006c <_start+0x6c>
+  400068:	004f0f13          	addi	x30,x30,4
+  40006c:	800000b7          	lui	x1,0x80000
+  400070:	fff08093          	addi	x1,x1,-1 # 7fffffff <_start+0x7fbfffff>
+  400074:	00200113          	addi	x2,x0,2
+  400078:	022081b3          	mul	x3,x1,x2
+  40007c:	ffe00213          	addi	x4,x0,-2
+  400080:	00418463          	beq	x3,x4,400088 <_start+0x88>
+  400084:	005f0f13          	addi	x30,x30,5
+  400088:	00a00093          	addi	x1,x0,10
+  40008c:	01400113          	addi	x2,x0,20
+  400090:	022091b3          	mulh	x3,x1,x2
+  400094:	00018463          	beq	x3,x0,40009c <_start+0x9c>
+  400098:	006f0f13          	addi	x30,x30,6
+  40009c:	fff00093          	addi	x1,x0,-1
+  4000a0:	00500113          	addi	x2,x0,5
+  4000a4:	022091b3          	mulh	x3,x1,x2
+  4000a8:	fff00213          	addi	x4,x0,-1
+  4000ac:	00418463          	beq	x3,x4,4000b4 <_start+0xb4>
+  4000b0:	007f0f13          	addi	x30,x30,7
+  4000b4:	800000b7          	lui	x1,0x80000
+  4000b8:	80000137          	lui	x2,0x80000
+  4000bc:	022091b3          	mulh	x3,x1,x2
+  4000c0:	40000237          	lui	x4,0x40000
+  4000c4:	00418463          	beq	x3,x4,4000cc <_start+0xcc>
+  4000c8:	008f0f13          	addi	x30,x30,8
+  4000cc:	fff00093          	addi	x1,x0,-1
+  4000d0:	00500113          	addi	x2,x0,5
+  4000d4:	0220a1b3          	mulhsu	x3,x1,x2
+  4000d8:	fff00213          	addi	x4,x0,-1
+  4000dc:	00418463          	beq	x3,x4,4000e4 <_start+0xe4>
+  4000e0:	009f0f13          	addi	x30,x30,9
+  4000e4:	800000b7          	lui	x1,0x80000
+  4000e8:	80000137          	lui	x2,0x80000
+  4000ec:	0220a1b3          	mulhsu	x3,x1,x2
+  4000f0:	c0000237          	lui	x4,0xc0000
+  4000f4:	00418463          	beq	x3,x4,4000fc <_start+0xfc>
+  4000f8:	00af0f13          	addi	x30,x30,10
+  4000fc:	fff00093          	addi	x1,x0,-1
+  400100:	00500113          	addi	x2,x0,5
+  400104:	0220b1b3          	mulhu	x3,x1,x2
+  400108:	00400213          	addi	x4,x0,4
+  40010c:	00418463          	beq	x3,x4,400114 <_start+0x114>
+  400110:	00bf0f13          	addi	x30,x30,11
+  400114:	fff00093          	addi	x1,x0,-1
+  400118:	fff00113          	addi	x2,x0,-1
+  40011c:	0220b1b3          	mulhu	x3,x1,x2
+  400120:	ffe00213          	addi	x4,x0,-2
+  400124:	00418463          	beq	x3,x4,40012c <_start+0x12c>
+  400128:	00cf0f13          	addi	x30,x30,12
+  40012c:	800000b7          	lui	x1,0x80000
+  400130:	80000137          	lui	x2,0x80000
+  400134:	0220b1b3          	mulhu	x3,x1,x2
+  400138:	40000237          	lui	x4,0x40000
+  40013c:	00418463          	beq	x3,x4,400144 <_start+0x144>
+  400140:	00df0f13          	addi	x30,x30,13
+  400144:	000f1663          	bne	x30,x0,400150 <_start+0x150>
+  400148:	00001fb7          	lui	x31,0x1
+  40014c:	155f8f93          	addi	x31,x31,341 # 1155 <_start-0x3feeab>
+  400150:	0000006f          	jal	x0,400150 <_start+0x150>

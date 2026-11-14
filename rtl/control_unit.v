@@ -260,12 +260,8 @@ module control_unit (
                     wb_sel = 3'd1; // Dado vindo da LSU (Memória)
                 else if (opcode == OPC_JAL || opcode == OPC_JALR)
                     wb_sel = 3'd2; // Salva PC + 4 no registrador rd
-                else if (opcode == OPC_R_TYPE && funct7 == 7'b0000001)
-                    wb_sel = 3'd3; // Resultado do Multiplicador (Zmmul)
-                else if (opcode == OPC_R_TYPE && funct7 == 7'b1000000)
-                    wb_sel = 3'd4; // Resultado do CRC-16 (Xicrc)
                 else
-                    wb_sel = 3'd0; // Resultado padrão da ULA
+                    wb_sel = 3'd0; // Resultado da Execution Unit (ULA / Zmmul / Xicrc)
             end
         endcase
     end

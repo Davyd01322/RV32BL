@@ -9,7 +9,7 @@ Repositório do processador **RVBL-2 (RV32BL2)** desenvolvido para a **Fase 2 da
 - **Nome da Equipe:** 1155_do_Ceará
 - **Integrantes:**
   - Francisco de Assis Barroso Sousa Filho
-  - Davyd Pinheiro
+  - Davyd Pinheiro Jacinto
 
 ---
 

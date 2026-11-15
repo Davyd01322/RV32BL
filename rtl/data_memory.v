@@ -1,18 +1,5 @@
 `timescale 1ns/1ps
 
-// =============================================================================
-// ChampionCHIP eXperience - Fase 4
-// Equipe: 1155_do_Ceará
-// Módulo: Memória de Dados (DMEM / SRAM)
-// Arquivo: rtl/data_memory.v
-//
-// Função:
-//   Armazena variáveis, pilha e dados dinâmicos do programa.
-//   Escrita síncrona na subida do clock com seleção independente de bytes (bw_i).
-//   Leitura combinacional para writeback seguro no multi-ciclo.
-//   Implementação sintetizável e limpa para Sky130 PDK (OpenLane).
-// =============================================================================
-
 module data_memory #(
     parameter WORDS = 256               // Capacidade padrão: 256 palavras (1 KB)
 ) (

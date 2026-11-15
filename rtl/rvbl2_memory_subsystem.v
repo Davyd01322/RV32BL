@@ -1,22 +1,5 @@
 `timescale 1ns/1ps
 
-// =============================================================================
-// ChampionCHIP eXperience - Fase 4
-// Equipe: 1155_do_Ceará
-// Módulo: Subsistema Integrado de Memória e MMIO (rvbl2_memory_subsystem)
-// Arquivo: rtl/rvbl2_memory_subsystem.v
-//
-// Função:
-//   Top-level do subsistema de memória que integra os 5 blocos da Fase 4:
-//   1. load_store_unit u_lsu
-//   2. memory_decoder u_decoder
-//   3. instruction_memory u_imem
-//   4. data_memory u_dmem
-//   5. gpio_controller u_gpio (MMIO para os pinos de entrada e saída)
-//
-// Compatível com o esquemático do ChipInventor e fluxo OpenLane.
-// =============================================================================
-
 module rvbl2_memory_subsystem #(
     parameter ROM_WORDS = 512,          // Capacidade da ROM em palavras de 32 bits (2048 bytes)
     parameter RAM_WORDS = 256           // Capacidade da RAM em palavras de 32 bits (1024 bytes)

@@ -1,15 +1,5 @@
 `timescale 1ns/1ps
 
-// =============================================================================
-// CONTRATO DE INTERFACE: Multiplicador Zmmul (Fase 3)
-// Natureza: Puramente Combinacional (executa no estágio EXECUTE)
-// Operações (mul_op / funct3[1:0]):
-//   2'b00 (MUL)    : (signed(a)   * signed(b))[31:0]
-//   2'b01 (MULH)   : (signed(a)   * signed(b))[63:32]
-//   2'b10 (MULHSU) : (signed(a)   * unsigned(b))[63:32]
-//   2'b11 (MULHU)  : (unsigned(a) * unsigned(b))[63:32]
-// =============================================================================
-
 module multiplier_zmmul (
     input  wire [31:0] a,
     input  wire [31:0] b,

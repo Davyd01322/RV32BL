@@ -1,24 +1,5 @@
 `timescale 1ns/1ps
 
-// ==============================================================================
-// ChampionCHIP eXperience - Fase 2
-// Equipe: 1155_do_Ceará
-// Integrantes: Francisco de Assis Barroso Sousa Filho & Davyd Pinheiro
-// Processador: RVBL-2 (RV32BL2) - Arquitetura Multi-Ciclo RISC-V RV32I+Zmmul+Xicrc
-//
-// Testbench Oficial de Validação do Firmware: tb_test_basic.v
-// Firmware Testado: firmware/test_basic.s (pré-carregado no imem_rom do chip)
-//
-// Para visualização de Waveforms limpas no ChipInventor / GTKWave, monitore:
-//   1. top.clk_i, top.rst_i
-//   2. blkProj15849_12.state_o     (FSM: FETCH, DECODE, EXECUTE, MEMORY, WRITEBACK)
-//   3. blk4869_34.pc_o             (Program Counter atual)
-//   4. blk4869_34.instr_o          (Instrução no registrador IR)
-//   5. blkProj15847_11.we          (Write Enable do Banco de Registradores)
-//   6. blkProj15847_11.wa          (Endereço de Escrita rd)
-//   7. blkProj15847_11.wd          (Dado de Escrita em rd)
-// ==============================================================================
-
 module testbench();
 
     // Sinais da interface do chip top

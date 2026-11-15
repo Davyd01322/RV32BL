@@ -1,22 +1,5 @@
 `timescale 1ns/1ps
 
-// =============================================================================
-// ChampionCHIP eXperience - Fase 4
-// Equipe: 1155_do_Ceará
-// Módulo: Load/Store Unit (LSU)
-// Arquivo: rtl/load_store_unit.v
-//
-// Função:
-//   Trata o alinhamento de bytes/halfwords e gera a máscara byte_enable[3:0]
-//   para operações de Store (SB, SH, SW).
-//   Trata a extração e extensão de sinal/zero para operações de Load
-//   (LB, LBU, LH, LHU, LW).
-//
-// Compatibilidade:
-//   - Padrão RISC-V RV32I oficial (funct3 do manual)
-//   - Suporta retrocompatibilidade com estímulos do Davyd
-// =============================================================================
-
 module load_store_unit (
     // Interface com o Núcleo (Datapath / Control Unit)
     input  wire [31:0] addr,            // Endereço efetivo calculado pela ULA (rs1 + imm)

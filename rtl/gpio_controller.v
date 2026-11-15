@@ -1,20 +1,5 @@
 `timescale 1ns/1ps
 
-// =============================================================================
-// ChampionCHIP eXperience - Fase 4
-// Equipe: 1155_do_Ceará
-// Módulo: Controlador MMIO GPIO (gpio_controller)
-// Arquivo: rtl/gpio_controller.v
-//
-// Função:
-//   Controlador de 8 pinos de entrada e saída mapeados em memória (MMIO).
-//   Endereço base: 0x10012000 (oficial), 0x10020000, 0x20000000.
-//   Offset 0x0 (GPIO_DATA): Escrita atualiza gpio_out_reg, leitura retorna pins_i
-//   Offset 0x4 (GPIO_DIR) : Escrita atualiza gpio_oe_reg, leitura retorna gpio_oe_reg
-//   Offset 0x8 (GPIO_IN)  : Leitura direta de pins_i
-//   Offset 0xC (GPIO_OUT) : Leitura/escrita de gpio_out_reg
-// =============================================================================
-
 module gpio_controller (
     input  wire        clk,
     input  wire        rst,

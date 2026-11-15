@@ -1,17 +1,5 @@
 `timescale 1ns/1ps
 
-// =============================================================================
-// ChampionCHIP eXperience - Fase 4
-// Equipe: 1155_do_Ceará
-// Módulo: Memória de Instruções (IMEM / ROM)
-// Arquivo: rtl/instruction_memory.v
-//
-// Função:
-//   Armazena o código do firmware do processador (ROM pré-carregada).
-//   Endereçamento em palavras de 4 bytes a partir do endereço base 0x00400000.
-//   Implementação sintetizável limpa (sem flip-flops desnecessários para ROM).
-// =============================================================================
-
 module instruction_memory #(
     parameter WORDS = 512,              // Capacidade em palavras de 32 bits (512 = 2 KB)
     parameter INIT_FILE = ""            // Arquivo .hex opcional para $readmemh

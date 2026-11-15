@@ -1,19 +1,5 @@
 `timescale 1ns/1ps
 
-// =============================================================================
-// ChampionCHIP eXperience - Fase 4
-// Equipe: 1155_do_Ceará
-// Módulo: Decodificador de Endereços com MMIO (Memory Decoder)
-// Arquivo: rtl/memory_decoder.v
-//
-// Função:
-//   Mapeia o espaço de endereçamento global de 32 bits para:
-//   1. IMEM (ROM): 0x00400000 a 0x007FFFFF (Instruções e Constantes)
-//   2. DMEM (RAM): 0x10010000 a 0x10011FFF (Dados/Pilha) e Scratchpad (0x0)
-//   3. MMIO GPIO : 0x10012000+, 0x10020000+, 0x20000000+ (Pinos de I/O)
-//   Roteia os sinais de controle (we, oe, bw) e multiplexa o dado lido (data_o).
-// =============================================================================
-
 module memory_decoder (
     // Interface com o Núcleo (Core / LSU)
     input  wire [31:0] address_i,       // Endereço vindo do PC ou da LSU

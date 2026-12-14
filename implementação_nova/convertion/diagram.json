@@ -1,0 +1,1651 @@
+{
+    "drawflow": {
+        "Home": {
+            "data": {
+                "1": {
+                    "id": 1,
+                    "name": "blk1778",
+                    "data": {
+                        "blkInputs": "A[31:0], B[31:0], C[31:0], D[31:0], S[1:0]",
+                        "blkOutputs": "Z[31:0]",
+                        "blkInouts": "",
+                        "parameters": []
+                    },
+                    "class": "blk1778",
+                    "html": "\n                  <div class=\"box\">\n                    <center>\n                      <img onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' draggable=\"false\" style=\"user-select: none;\" onmousedown=\"return false;\" src=/beta/v1/admin/crud/assets/uploads/files/69025045ded06_multiplexer-4-to-1.png width=100>\n                      <p><b>MUX4_32</b></p> \n                      <div class=\"parameters\">\n                        \n                      </div>\n                      <a href=\"#\" onclick=\"showInfoModal('Block', 1778); return false;\"> [info]</a> \n                      <a href=\"#\" onclick=\"showDetailsModal('Block', 1778); return false;\"> [details]</a>\n                    </center> \n                  </div>\n                ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_10"
+                                }
+                            ]
+                        },
+                        "input_2": {
+                            "connections": [
+                                {
+                                    "node": "62",
+                                    "input": "output_2"
+                                }
+                            ]
+                        },
+                        "input_3": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_2"
+                                }
+                            ]
+                        },
+                        "input_4": {
+                            "connections": [
+                                {
+                                    "node": "29",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_5": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_10"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "output": "input_7",
+                                    "points": [
+                                        {
+                                            "pos_x": 1487.2081298828125,
+                                            "pos_y": 1019.0487263997395
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": 243,
+                    "pos_y": 941.6666666666666
+                },
+                "2": {
+                    "id": 2,
+                    "name": "blk1779",
+                    "data": {
+                        "blkInputs": "A[31:0], B[31:0], S",
+                        "blkOutputs": "Z[31:0]",
+                        "blkInouts": "",
+                        "parameters": []
+                    },
+                    "class": "blk1779",
+                    "html": "\n                  <div class=\"box\">\n                    <center>\n                      <img onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' draggable=\"false\" style=\"user-select: none;\" onmousedown=\"return false;\" src=/beta/v1/admin/crud/assets/uploads/files/69020552abfd0_multiplexer.png width=100>\n                      <p><b>MUX2_32</b></p> \n                      <div class=\"parameters\">\n                        \n                      </div>\n                      <a href=\"#\" onclick=\"showInfoModal('Block', 1779); return false;\"> [info]</a> \n                      <a href=\"#\" onclick=\"showDetailsModal('Block', 1779); return false;\"> [details]</a>\n                    </center> \n                  </div>\n                ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_2": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_3": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_7"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "64",
+                                    "output": "input_1",
+                                    "points": [
+                                        {
+                                            "pos_x": 1580.2312762920672,
+                                            "pos_y": -35.11127178485583
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": 878,
+                    "pos_y": -152
+                },
+                "21": {
+                    "id": 21,
+                    "name": "input",
+                    "data": {
+                        "input_pin": "",
+                        "name101input": "clk_i"
+                    },
+                    "class": "input",
+                    "html": "\n          <div class=\"box\">\n            <p><b>Input Pin</b></p>\n            <input type=\"text\" df-name101input placeholder=\"\">\n          </div>\n        ",
+                    "typenode": false,
+                    "inputs": {},
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "output": "input_1"
+                                },
+                                {
+                                    "node": "57",
+                                    "output": "input_1",
+                                    "points": [
+                                        {
+                                            "pos_x": 671.8119673295455,
+                                            "pos_y": -192.64981356534088
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "62",
+                                    "output": "input_1",
+                                    "points": [
+                                        {
+                                            "pos_x": 197.2664018110795,
+                                            "pos_y": 652.8047873757101
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "54",
+                                    "output": "input_1"
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": -672,
+                    "pos_y": -239
+                },
+                "22": {
+                    "id": 22,
+                    "name": "input",
+                    "data": {
+                        "input_pin": "",
+                        "name101input": "rst_i"
+                    },
+                    "class": "input",
+                    "html": "\n          <div class=\"box\">\n            <p><b>Input Pin</b></p>\n            <input type=\"text\" df-name101input placeholder=\"\">\n          </div>\n        ",
+                    "typenode": false,
+                    "inputs": {},
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "output": "input_2",
+                                    "points": [
+                                        {
+                                            "pos_x": -246.3700727982955,
+                                            "pos_y": 249.1684237393465
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "57",
+                                    "output": "input_2",
+                                    "points": [
+                                        {
+                                            "pos_x": 626.3571999289773,
+                                            "pos_y": -83.55884898792613
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "62",
+                                    "output": "input_2",
+                                    "points": [
+                                        {
+                                            "pos_x": 99.08458362926126,
+                                            "pos_y": 672.8047873757101
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "54",
+                                    "output": "input_2",
+                                    "points": [
+                                        {
+                                            "pos_x": 133.630038174716,
+                                            "pos_y": 596.4411510120738
+                                        },
+                                        {
+                                            "pos_x": 646.3573109019887,
+                                            "pos_y": 596.4411510120738
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": -671,
+                    "pos_y": -129
+                },
+                "23": {
+                    "id": 23,
+                    "name": "blk1779",
+                    "data": {
+                        "blkInputs": "A[31:0], B[31:0], S",
+                        "blkOutputs": "Z[31:0]",
+                        "blkInouts": "",
+                        "parameters": []
+                    },
+                    "class": "blk1779",
+                    "html": "\n                  <div class=\"box\">\n                    <center>\n                      <img onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' onload='updateConnectionList(editor.drawflow)' draggable=\"false\" style=\"user-select: none;\" onmousedown=\"return false;\" src=/beta/v1/admin/crud/assets/uploads/files/69020552abfd0_multiplexer.png width=100>\n                      <p><b>MUX2_32</b></p> \n                      <div class=\"parameters\">\n                        \n                      </div>\n                      <a href=\"#\" onclick=\"showInfoModal('Block', 1779); return false;\"> [info]</a> \n                      <a href=\"#\" onclick=\"showDetailsModal('Block', 1779); return false;\"> [details]</a>\n                    </center> \n                  </div>\n                ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "input": "output_2"
+                                }
+                            ]
+                        },
+                        "input_2": {
+                            "connections": [
+                                {
+                                    "node": "52",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_3": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_8"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "64",
+                                    "output": "input_2"
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": 879,
+                    "pos_y": -411.3333333333333
+                },
+                "28": {
+                    "id": 28,
+                    "name": "inout",
+                    "data": {
+                        "blkInputs": "C, D",
+                        "name101inout": "pins_io [7:0]"
+                    },
+                    "class": "inout",
+                    "html": "\n          <div class=\"box\">\n            <p><b>Inout Pin</b>\n            <input type=\"text\" df-name101inout placeholder=\"\">\n          </div>\n        ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": []
+                        },
+                        "input_2": {
+                            "connections": []
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": []
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": -616.8235294117648,
+                    "pos_y": 388
+                },
+                "29": {
+                    "id": 29,
+                    "name": "constant",
+                    "data": {
+                        "constant_value": "",
+                        "name101constant": "32'b0",
+                        "constantvalue": "0",
+                        "constanttype": "binary"
+                    },
+                    "class": "constant",
+                    "html": "\n          <div class=\"box\">\n            <p><b>Constant Value</b></p>\n\n            <div>\n              <center style=\"margin-bottom: 3px;\">Enter Value:</center>\n              <input type=\"text\" id=\"numberInput\" df-constantvalue oninput=\"convert_constant(this)\">\n            </div>\n\n            <div>\n              <center style=\"margin: 4px;\">Select Format:</center>\n              <select id=\"radixSelect\" df-constanttype onchange=\"convert_constant(this.closest('.box').querySelector('#numberInput'))\">\n                <option value=\"binary\">Binary</option>\n                <option value=\"decimal\">Decimal</option>\n                <option value=\"hexadecimal\">Hexadecimal</option>\n              </select>\n            </div>\n\n            <center style=\"margin: 4px;\">Value in Verilog:</center>\n            <input type=\"text\" df-name101constant placeholder=\"\" >\n          </div>\n        ",
+                    "typenode": false,
+                    "inputs": {},
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "1",
+                                    "output": "input_4"
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": -81.66666666666667,
+                    "pos_y": 922
+                },
+                "30": {
+                    "id": 30,
+                    "name": "input",
+                    "data": {
+                        "input_pin": "",
+                        "name101input": "rx_i"
+                    },
+                    "class": "input",
+                    "html": "\n          <div class=\"box\">\n            <p><b>Input Pin</b></p>\n            <input type=\"text\" df-name101input placeholder=\"\">\n          </div>\n        ",
+                    "typenode": false,
+                    "inputs": {},
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "31",
+                                    "output": "input_1"
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": -791.6470588235294,
+                    "pos_y": 543
+                },
+                "31": {
+                    "id": 31,
+                    "name": "output",
+                    "data": {
+                        "output_pin": "",
+                        "name101output": "tx_o"
+                    },
+                    "class": "output",
+                    "html": "\n          <div class=\"box\">\n            <p><b>Output pin</b></p>\n            <input type=\"text\" df-name101output placeholder=\"\">\n          </div>\n        ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "30",
+                                    "input": "output_1"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": {},
+                    "inouts": {},
+                    "pos_x": -551,
+                    "pos_y": 544
+                },
+                "44": {
+                    "id": 44,
+                    "name": "blk4995",
+                    "data": {
+                        "blkInputs": "clk, rst, opcode[6:0], funct3[2:0], funct7[6:0], branch_taken",
+                        "blkOutputs": "pc_we, pc_src, ir_we, reg_we, mem_read, mem_write, alu_src_a, alu_src_b, alu_op[3:0], wb_sel[1:0], state_o[2:0]",
+                        "blkInouts": "",
+                        "parameters": []
+                    },
+                    "class": "blk4995",
+                    "html": "\n    <div class=\"box\">\n      <center>\n        <img onload='updateConnectionList(editor.drawflow)' src=\"/beta/v1/admin/crud/assets/uploads/files/blockIcon-default.png\" width=\"100\">\n        <br>\n        <p><b>control_unit</b></p>\n        <div class=\"parameters\">\n          \n        </div>\n        <a href=\"#\" onclick=\"showInfoModal('Block', 4995); return false;\">[info]</a> \n        <a href=\"#\" onclick=\"showDetailsModal('Block', 4995); return false;\">[details]</a>\n      </center>\n    </div>\n  ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "21",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_2": {
+                            "connections": [
+                                {
+                                    "node": "22",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_3": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_4"
+                                }
+                            ]
+                        },
+                        "input_4": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_5"
+                                }
+                            ]
+                        },
+                        "input_5": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_6"
+                                }
+                            ]
+                        },
+                        "input_6": {
+                            "connections": [
+                                {
+                                    "node": "53",
+                                    "input": "output_1"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "output": "input_3"
+                                }
+                            ]
+                        },
+                        "output_2": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "output": "input_4",
+                                    "points": [
+                                        {
+                                            "pos_x": 601.7696908804086,
+                                            "pos_y": 197.19643226036658
+                                        },
+                                        {
+                                            "pos_x": 607.9235370342548,
+                                            "pos_y": 258.7348937988281
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_3": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "output": "input_7",
+                                    "points": [
+                                        {
+                                            "pos_x": 684.8466139573317,
+                                            "pos_y": 318.7348937988281
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_4": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "output": "input_3",
+                                    "points": [
+                                        {
+                                            "pos_x": 712.5414428710938,
+                                            "pos_y": 617.7153879801432
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_5": {
+                            "connections": [
+                                {
+                                    "node": "62",
+                                    "output": "input_7",
+                                    "points": [
+                                        {
+                                            "pos_x": 654.077383188101,
+                                            "pos_y": 817.1964322603665
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_6": {
+                            "connections": [
+                                {
+                                    "node": "62",
+                                    "output": "input_8",
+                                    "points": [
+                                        {
+                                            "pos_x": 606.3850754957931,
+                                            "pos_y": 838.7348937988281
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_7": {
+                            "connections": [
+                                {
+                                    "node": "2",
+                                    "output": "input_3"
+                                }
+                            ]
+                        },
+                        "output_8": {
+                            "connections": [
+                                {
+                                    "node": "23",
+                                    "output": "input_3",
+                                    "points": [
+                                        {
+                                            "pos_x": 551.000507061298,
+                                            "pos_y": -275.1112717848558
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_9": {
+                            "connections": [
+                                {
+                                    "node": "64",
+                                    "output": "input_3",
+                                    "points": [
+                                        {
+                                            "pos_x": 631.0005070612981,
+                                            "pos_y": 123.35024320162256
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_10": {
+                            "connections": [
+                                {
+                                    "node": "1",
+                                    "output": "input_5",
+                                    "points": [
+                                        {
+                                            "pos_x": 504.8466609074519,
+                                            "pos_y": 355.6579355093149
+                                        },
+                                        {
+                                            "pos_x": 506.38512244591345,
+                                            "pos_y": 418.734858586238
+                                        },
+                                        {
+                                            "pos_x": 180.23127629206726,
+                                            "pos_y": 869.5040893554686
+                                        },
+                                        {
+                                            "pos_x": 174.0774301382212,
+                                            "pos_y": 1061.811781663161
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_11": {
+                            "connections": [
+                                {
+                                    "node": "62",
+                                    "output": "input_9"
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": -46,
+                    "pos_y": 165.66666666666666
+                },
+                "52": {
+                    "id": 52,
+                    "name": "blk4999",
+                    "data": {
+                        "blkInputs": "i_instruction[31:0]",
+                        "blkOutputs": "o_immediate[31:0]",
+                        "blkInouts": "",
+                        "parameters": []
+                    },
+                    "class": "blk4999",
+                    "html": "\n    <div class=\"box\">\n      <center>\n        <img onload='updateConnectionList(editor.drawflow)' src=\"/beta/v1/admin/crud/assets/uploads/files/blockIcon-default.png\" width=\"100\">\n        <br>\n        <p><b>immediate_gen</b></p>\n        <div class=\"parameters\">\n          \n        </div>\n        <a href=\"#\" onclick=\"showInfoModal('Block', 4999); return false;\">[info]</a> \n        <a href=\"#\" onclick=\"showDetailsModal('Block', 4999); return false;\">[details]</a>\n      </center>\n    </div>\n  ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_3"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "output": "input_5",
+                                    "points": [
+                                        {
+                                            "pos_x": 2214.830259595599,
+                                            "pos_y": -123.62958635602683
+                                        },
+                                        {
+                                            "pos_x": 2214.830259595599,
+                                            "pos_y": -427.91530064174117
+                                        },
+                                        {
+                                            "pos_x": 746.2588282993862,
+                                            "pos_y": -427.91530064174117
+                                        },
+                                        {
+                                            "pos_x": 753.401688167027,
+                                            "pos_y": 279.22755650111606
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "23",
+                                    "output": "input_2",
+                                    "points": [
+                                        {
+                                            "pos_x": 2300.544545309884,
+                                            "pos_y": -123.62958635602683
+                                        },
+                                        {
+                                            "pos_x": 2304.830259595599,
+                                            "pos_y": -482.20101492745545
+                                        },
+                                        {
+                                            "pos_x": 803.401688167027,
+                                            "pos_y": -480.77244349888406
+                                        },
+                                        {
+                                            "pos_x": 806.2588310241699,
+                                            "pos_y": -297.91530064174117
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": 1632,
+                    "pos_y": -217
+                },
+                "53": {
+                    "id": 53,
+                    "name": "blk4993",
+                    "data": {
+                        "blkInputs": "rs1[31:0], rs2[31:0], funct3[2:0]",
+                        "blkOutputs": "branch_taken",
+                        "blkInouts": "",
+                        "parameters": []
+                    },
+                    "class": "blk4993",
+                    "html": "\n    <div class=\"box\">\n      <center>\n        <img onload='updateConnectionList(editor.drawflow)' src=\"/beta/v1/admin/crud/assets/uploads/files/blockIcon-default.png\" width=\"100\">\n        <br>\n        <p><b>branch_comparator</b></p>\n        <div class=\"parameters\">\n          \n        </div>\n        <a href=\"#\" onclick=\"showInfoModal('Block', 4993); return false;\">[info]</a> \n        <a href=\"#\" onclick=\"showDetailsModal('Block', 4993); return false;\">[details]</a>\n      </center>\n    </div>\n  ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_2": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "input": "output_2"
+                                }
+                            ]
+                        },
+                        "input_3": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_5"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "output": "input_6",
+                                    "points": [
+                                        {
+                                            "pos_x": 2175.2081247965493,
+                                            "pos_y": 387.0487467447917
+                                        },
+                                        {
+                                            "pos_x": 2177.874821980794,
+                                            "pos_y": 520.3820393880208
+                                        },
+                                        {
+                                            "pos_x": -110.125244140625,
+                                            "pos_y": 519.0487467447916
+                                        },
+                                        {
+                                            "pos_x": -103.45849609375,
+                                            "pos_y": 329.71537272135413
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": 1650,
+                    "pos_y": 293
+                },
+                "54": {
+                    "id": 54,
+                    "name": "blk5006",
+                    "data": {
+                        "blkInputs": "clk, rst, we, ra1[4:0], ra2[4:0], wa[4:0], wd[31:0]",
+                        "blkOutputs": "rd1[31:0], rd2[31:0]",
+                        "blkInouts": "",
+                        "parameters": []
+                    },
+                    "class": "blk5006",
+                    "html": "\n    <div class=\"box\">\n      <center>\n        <img onload='updateConnectionList(editor.drawflow)' src=\"/beta/v1/admin/crud/assets/uploads/files/blockIcon-default.png\" width=\"100\">\n        <br>\n        <p><b>register_file</b></p>\n        <div class=\"parameters\">\n          \n        </div>\n        <a href=\"#\" onclick=\"showInfoModal('Block', 5006); return false;\">[info]</a> \n        <a href=\"#\" onclick=\"showDetailsModal('Block', 5006); return false;\">[details]</a>\n      </center>\n    </div>\n  ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "21",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_2": {
+                            "connections": [
+                                {
+                                    "node": "22",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_3": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_4"
+                                }
+                            ]
+                        },
+                        "input_4": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_7"
+                                }
+                            ]
+                        },
+                        "input_5": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_8"
+                                }
+                            ]
+                        },
+                        "input_6": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_9"
+                                }
+                            ]
+                        },
+                        "input_7": {
+                            "connections": [
+                                {
+                                    "node": "1",
+                                    "input": "output_1"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "53",
+                                    "output": "input_1",
+                                    "points": [
+                                        {
+                                            "pos_x": 2236.258877345494,
+                                            "pos_y": 626.3704790387836
+                                        },
+                                        {
+                                            "pos_x": 2239.1160202026367,
+                                            "pos_y": 252.08476475306918
+                                        },
+                                        {
+                                            "pos_x": 1603.4017344883512,
+                                            "pos_y": 253.51333618164062
+                                        },
+                                        {
+                                            "pos_x": 1606.258877345494,
+                                            "pos_y": 366.3704790387835
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "57",
+                                    "output": "input_6",
+                                    "points": [
+                                        {
+                                            "pos_x": 2164.8303059169225,
+                                            "pos_y": 582.0847647530693
+                                        },
+                                        {
+                                            "pos_x": 2163.401734488351,
+                                            "pos_y": 529.2276218959264
+                                        },
+                                        {
+                                            "pos_x": 724.8303059169224,
+                                            "pos_y": 527.799050467355
+                                        },
+                                        {
+                                            "pos_x": 729.1160202026367,
+                                            "pos_y": 297.79905046735496
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "2",
+                                    "output": "input_1",
+                                    "points": [
+                                        {
+                                            "pos_x": 2199.1159875052317,
+                                            "pos_y": 626.3704790387836
+                                        },
+                                        {
+                                            "pos_x": 2200.544558933803,
+                                            "pos_y": 506.3704790387835
+                                        },
+                                        {
+                                            "pos_x": 810.544558933803,
+                                            "pos_y": 157.7990504673549
+                                        },
+                                        {
+                                            "pos_x": 813.4017017909459,
+                                            "pos_y": -56.486663818359375
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_2": {
+                            "connections": [
+                                {
+                                    "node": "53",
+                                    "output": "input_2",
+                                    "points": [
+                                        {
+                                            "pos_x": 2159.1159875052317,
+                                            "pos_y": 646.3704790387836
+                                        },
+                                        {
+                                            "pos_x": 2157.68741607666,
+                                            "pos_y": 792.0847647530694
+                                        },
+                                        {
+                                            "pos_x": 1604.8302732195173,
+                                            "pos_y": 792.0847647530694
+                                        },
+                                        {
+                                            "pos_x": 1603.401701790946,
+                                            "pos_y": 387.79905046735496
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "23",
+                                    "output": "input_1",
+                                    "points": [
+                                        {
+                                            "pos_x": 2347.687421526228,
+                                            "pos_y": 646.3704790387835
+                                        },
+                                        {
+                                            "pos_x": 2346.0358005099824,
+                                            "pos_y": -596.4485677083334
+                                        },
+                                        {
+                                            "pos_x": 851.9731303623745,
+                                            "pos_y": -596.4866420200893
+                                        },
+                                        {
+                                            "pos_x": 846.2588500976562,
+                                            "pos_y": -318.07399204799117
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "62",
+                                    "output": "input_5",
+                                    "points": [
+                                        {
+                                            "pos_x": 2256.5414530436196,
+                                            "pos_y": 668.3820393880208
+                                        },
+                                        {
+                                            "pos_x": 2257.8747863769527,
+                                            "pos_y": 1107.0487060546875
+                                        },
+                                        {
+                                            "pos_x": 693.8747927347819,
+                                            "pos_y": 1105.715372721354
+                                        },
+                                        {
+                                            "pos_x": 691.2081260681152,
+                                            "pos_y": 776.3820393880208
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": 1661.5714285714287,
+                    "pos_y": 543
+                },
+                "57": {
+                    "id": 57,
+                    "name": "blk5007",
+                    "data": {
+                        "blkInputs": "clk, rst, pc_we, pc_src, imm_i[31:0], rs1_data_i[31:0], ir_we, instr_i[31:0], alu_result_i[31:0]",
+                        "blkOutputs": "pc_o[31:0], pc_plus_4_o[31:0], instr_o[31:0], opcode_o[6:0], funct3_o[2:0], funct7_o[6:0], rs1_o[4:0], rs2_o[4:0], rd_o[4:0], alu_out_o[31:0]",
+                        "blkInouts": "",
+                        "parameters": []
+                    },
+                    "class": "blk5007",
+                    "html": "\n    <div class=\"box\">\n      <center>\n        <img onload='updateConnectionList(editor.drawflow)' src=\"/beta/v1/admin/crud/assets/uploads/files/blockIcon-default.png\" width=\"100\">\n        <br>\n        <p><b>rvbl2_datapath_registers</b></p>\n        <div class=\"parameters\">\n          \n        </div>\n        <a href=\"#\" onclick=\"showInfoModal('Block', 5007); return false;\">[info]</a> \n        <a href=\"#\" onclick=\"showDetailsModal('Block', 5007); return false;\">[details]</a>\n      </center>\n    </div>\n  ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "21",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_2": {
+                            "connections": [
+                                {
+                                    "node": "22",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_3": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_4": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_2"
+                                }
+                            ]
+                        },
+                        "input_5": {
+                            "connections": [
+                                {
+                                    "node": "52",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_6": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_7": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_3"
+                                }
+                            ]
+                        },
+                        "input_8": {
+                            "connections": [
+                                {
+                                    "node": "62",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_9": {
+                            "connections": [
+                                {
+                                    "node": "64",
+                                    "input": "output_1"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "2",
+                                    "output": "input_2",
+                                    "points": [
+                                        {
+                                            "pos_x": 1366.3850989708533,
+                                            "pos_y": 187.96565129206726
+                                        },
+                                        {
+                                            "pos_x": 1364.8466374323916,
+                                            "pos_y": 91.04257436899036
+                                        },
+                                        {
+                                            "pos_x": 827.9235605093147,
+                                            "pos_y": 91.04257436899036
+                                        },
+                                        {
+                                            "pos_x": 827.9235605093147,
+                                            "pos_y": -35.11127178485583
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "62",
+                                    "output": "input_3",
+                                    "points": [
+                                        {
+                                            "pos_x": 1346.3851224459133,
+                                            "pos_y": 187.9656512920673
+                                        },
+                                        {
+                                            "pos_x": 1351.000507061298,
+                                            "pos_y": 426.4271897536057
+                                        },
+                                        {
+                                            "pos_x": 777.1543532151443,
+                                            "pos_y": 631.0425743689902
+                                        },
+                                        {
+                                            "pos_x": 780.2312762920674,
+                                            "pos_y": 740.2733435997595
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_2": {
+                            "connections": [
+                                {
+                                    "node": "1",
+                                    "output": "input_3",
+                                    "points": [
+                                        {
+                                            "pos_x": 1761.7697378305288,
+                                            "pos_y": 237.1964205228365
+                                        },
+                                        {
+                                            "pos_x": 2376.329786512587,
+                                            "pos_y": 242.77628580729163
+                                        },
+                                        {
+                                            "pos_x": 2374.1075642903647,
+                                            "pos_y": 1327.2207302517363
+                                        },
+                                        {
+                                            "pos_x": 215.61589167668262,
+                                            "pos_y": 1327.9656512920672
+                                        },
+                                        {
+                                            "pos_x": 218.69281475360572,
+                                            "pos_y": 1021.811805138221
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_3": {
+                            "connections": [
+                                {
+                                    "node": "52",
+                                    "output": "input_1",
+                                    "points": [
+                                        {
+                                            "pos_x": 1461.973135811942,
+                                            "pos_y": -122.2009713309152
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_4": {
+                            "connections": [
+                                {
+                                    "node": "64",
+                                    "output": "input_4"
+                                },
+                                {
+                                    "node": "44",
+                                    "output": "input_3",
+                                    "points": [
+                                        {
+                                            "pos_x": 1386.385075495793,
+                                            "pos_y": 238.7348820612981
+                                        },
+                                        {
+                                            "pos_x": 1386.385075495793,
+                                            "pos_y": 107.96565129206726
+                                        },
+                                        {
+                                            "pos_x": -107.4610783503606,
+                                            "pos_y": 109.50411283052881
+                                        },
+                                        {
+                                            "pos_x": -108.99953988882214,
+                                            "pos_y": 266.4271897536057
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_5": {
+                            "connections": [
+                                {
+                                    "node": "53",
+                                    "output": "input_3"
+                                },
+                                {
+                                    "node": "44",
+                                    "output": "input_4",
+                                    "points": [
+                                        {
+                                            "pos_x": 1472.54150390625,
+                                            "pos_y": 287.04874674479163
+                                        },
+                                        {
+                                            "pos_x": 1467.2081705729165,
+                                            "pos_y": 488.382080078125
+                                        },
+                                        {
+                                            "pos_x": -124.79182942708337,
+                                            "pos_y": 488.382080078125
+                                        },
+                                        {
+                                            "pos_x": -119.45849609375,
+                                            "pos_y": 289.71541341145826
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "62",
+                                    "output": "input_6",
+                                    "points": [
+                                        {
+                                            "pos_x": 1480.5414632161455,
+                                            "pos_y": 276.38207880655926
+                                        },
+                                        {
+                                            "pos_x": 1484.5414632161455,
+                                            "pos_y": 503.0487454732259
+                                        },
+                                        {
+                                            "pos_x": 1485.8748168945312,
+                                            "pos_y": 1087.0487060546875
+                                        },
+                                        {
+                                            "pos_x": 709.8748168945312,
+                                            "pos_y": 1087.0487060546875
+                                        },
+                                        {
+                                            "pos_x": 713.8748168945311,
+                                            "pos_y": 797.7153727213541
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "64",
+                                    "output": "input_6",
+                                    "points": [
+                                        {
+                                            "pos_x": 1559.2081604003906,
+                                            "pos_y": 184.38203938802076
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_6": {
+                            "connections": [
+                                {
+                                    "node": "64",
+                                    "output": "input_5",
+                                    "points": [
+                                        {
+                                            "pos_x": 1407.9235370342544,
+                                            "pos_y": 297.1964439978966
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "44",
+                                    "output": "input_5",
+                                    "points": [
+                                        {
+                                            "pos_x": 1383.3081524188701,
+                                            "pos_y": 277.1964439978966
+                                        },
+                                        {
+                                            "pos_x": 1386.385075495793,
+                                            "pos_y": 441.81182861328125
+                                        },
+                                        {
+                                            "pos_x": -88.99953988882214,
+                                            "pos_y": 444.88875169020423
+                                        },
+                                        {
+                                            "pos_x": -95.15338604266833,
+                                            "pos_y": 306.4272132286658
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_7": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "output": "input_4"
+                                }
+                            ]
+                        },
+                        "output_8": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "output": "input_5",
+                                    "points": [
+                                        {
+                                            "pos_x": 1579.2081095377605,
+                                            "pos_y": 657.7153879801432
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_9": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "output": "input_6",
+                                    "points": [
+                                        {
+                                            "pos_x": 1551.2081095377605,
+                                            "pos_y": 676.3820546468098
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_10": {
+                            "connections": [
+                                {
+                                    "node": "62",
+                                    "output": "input_4",
+                                    "points": [
+                                        {
+                                            "pos_x": 1400.2312762920672,
+                                            "pos_y": 366.4271897536057
+                                        },
+                                        {
+                                            "pos_x": 1398.6928147536057,
+                                            "pos_y": 417.19642052283643
+                                        },
+                                        {
+                                            "pos_x": 761.7697378305288,
+                                            "pos_y": 544.8887282151442
+                                        },
+                                        {
+                                            "pos_x": 758.6928147536057,
+                                            "pos_y": 758.734882061298
+                                        }
+                                    ]
+                                },
+                                {
+                                    "node": "1",
+                                    "output": "input_1",
+                                    "points": [
+                                        {
+                                            "pos_x": 1415.6158916766826,
+                                            "pos_y": 389.5041069617638
+                                        },
+                                        {
+                                            "pos_x": 1414.077430138221,
+                                            "pos_y": 469.50410696176374
+                                        },
+                                        {
+                                            "pos_x": 207.923583984375,
+                                            "pos_y": 469.50410696176374
+                                        },
+                                        {
+                                            "pos_x": 212.53896859975953,
+                                            "pos_y": 981.8117992694561
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": 801,
+                    "pos_y": 178
+                },
+                "62": {
+                    "id": 62,
+                    "name": "blk4932",
+                    "data": {
+                        "blkInputs": "clk, rst, pc_i[31:0], alu_addr_i[31:0], store_data_i[31:0], funct3_i[2:0], mem_read_i, mem_write_i, state_i[2:0], pins_i[7:0], idx[8:0]",
+                        "blkOutputs": "instr_o[31:0], load_result_o[31:0], pins_o[7:0], pins_oe[7:0]",
+                        "blkInouts": "",
+                        "parameters": {
+                            "ROM_WORDS": "512",
+                            "RAM_WORDS": "64"
+                        }
+                    },
+                    "class": "blk4932",
+                    "html": "\n    <div class=\"box\">\n      <center>\n        <img onload='updateConnectionList(editor.drawflow)' src=\"/beta/v1/admin/crud/assets/uploads/files/blockIcon-default.png\" width=\"100\">\n        <br>\n        <p><b>rvbl2_memory_subsystem</b></p>\n        <div class=\"parameters\">\n          \n      <label>\n        ROM_WORDS\n        <input type=\"text\" df-parameters-ROM_WORDS value=\"512\" name=\"ROM_WORDS\" oninput=checkParameterInPorts(event)>\n      </label>\n    \n      <label>\n        RAM_WORDS\n        <input type=\"text\" df-parameters-RAM_WORDS value=\"64\" name=\"RAM_WORDS\" oninput=checkParameterInPorts(event)>\n      </label>\n    \n        </div>\n        <a href=\"#\" onclick=\"showInfoModal('Block', 4932); return false;\">[info]</a> \n        <a href=\"#\" onclick=\"showDetailsModal('Block', 4932); return false;\">[details]</a>\n      </center>\n    </div>\n  ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "21",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_2": {
+                            "connections": [
+                                {
+                                    "node": "22",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_3": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_4": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_10"
+                                }
+                            ]
+                        },
+                        "input_5": {
+                            "connections": [
+                                {
+                                    "node": "54",
+                                    "input": "output_2"
+                                }
+                            ]
+                        },
+                        "input_6": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_5"
+                                }
+                            ]
+                        },
+                        "input_7": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_5"
+                                }
+                            ]
+                        },
+                        "input_8": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_6"
+                                }
+                            ]
+                        },
+                        "input_9": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_11"
+                                }
+                            ]
+                        },
+                        "input_10": {
+                            "connections": []
+                        },
+                        "input_11": {
+                            "connections": []
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "output": "input_8",
+                                    "points": [
+                                        {
+                                            "pos_x": 1354.077430138221,
+                                            "pos_y": 767.9656454233022
+                                        },
+                                        {
+                                            "pos_x": 1357.154353215144,
+                                            "pos_y": 458.734876192533
+                                        },
+                                        {
+                                            "pos_x": 749.4620455228364,
+                                            "pos_y": 414.1194915771484
+                                        },
+                                        {
+                                            "pos_x": 747.923583984375,
+                                            "pos_y": 338.734876192533
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_2": {
+                            "connections": [
+                                {
+                                    "node": "1",
+                                    "output": "input_2",
+                                    "points": [
+                                        {
+                                            "pos_x": 1374.077430138221,
+                                            "pos_y": 791.0425861065204
+                                        },
+                                        {
+                                            "pos_x": 1381.7697378305286,
+                                            "pos_y": 1177.1964322603667
+                                        },
+                                        {
+                                            "pos_x": 207.923583984375,
+                                            "pos_y": 1177.1964322603667
+                                        },
+                                        {
+                                            "pos_x": 209.46204552283643,
+                                            "pos_y": 1001.8118168757511
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_3": {
+                            "connections": []
+                        },
+                        "output_4": {
+                            "connections": []
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": 799,
+                    "pos_y": 646.6363636363636
+                },
+                "64": {
+                    "id": 64,
+                    "name": "blk5009",
+                    "data": {
+                        "blkInputs": "a[31:0], b[31:0], alu_op[3:0], opcode[6:0], funct7[6:0], funct3[2:0]",
+                        "blkOutputs": "result[31:0], zero, negative",
+                        "blkInouts": "",
+                        "parameters": []
+                    },
+                    "class": "blk5009",
+                    "html": "\n    <div class=\"box\">\n      <center>\n        <img onload='updateConnectionList(editor.drawflow)' src=\"/beta/v1/admin/crud/assets/uploads/files/blockIcon-default.png\" width=\"100\">\n        <br>\n        <p><b>RVLBL2_EXECUTION_UNIT</b></p>\n        <div class=\"parameters\">\n          \n        </div>\n        <a href=\"#\" onclick=\"showInfoModal('Block', 5009); return false;\">[info]</a> \n        <a href=\"#\" onclick=\"showDetailsModal('Block', 5009); return false;\">[details]</a>\n      </center>\n    </div>\n  ",
+                    "typenode": false,
+                    "inputs": {
+                        "input_1": {
+                            "connections": [
+                                {
+                                    "node": "2",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_2": {
+                            "connections": [
+                                {
+                                    "node": "23",
+                                    "input": "output_1"
+                                }
+                            ]
+                        },
+                        "input_3": {
+                            "connections": [
+                                {
+                                    "node": "44",
+                                    "input": "output_9"
+                                }
+                            ]
+                        },
+                        "input_4": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_4"
+                                }
+                            ]
+                        },
+                        "input_5": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_6"
+                                }
+                            ]
+                        },
+                        "input_6": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "input": "output_5"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": {
+                        "output_1": {
+                            "connections": [
+                                {
+                                    "node": "57",
+                                    "output": "input_9",
+                                    "points": [
+                                        {
+                                            "pos_x": 2274.077394925631,
+                                            "pos_y": 112.58103590745193
+                                        },
+                                        {
+                                            "pos_x": 2275.6158564640923,
+                                            "pos_y": 1231.0426095815803
+                                        },
+                                        {
+                                            "pos_x": 760.2312528170071,
+                                            "pos_y": 1231.0425861065203
+                                        },
+                                        {
+                                            "pos_x": 767.9235839843749,
+                                            "pos_y": 358.73488206129804
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "output_2": {
+                            "connections": []
+                        },
+                        "output_3": {
+                            "connections": []
+                        }
+                    },
+                    "inouts": {},
+                    "pos_x": 1647,
+                    "pos_y": 39
+                }
+            }
+        }
+    }
+}
